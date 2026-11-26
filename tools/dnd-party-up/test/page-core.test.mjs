@@ -106,3 +106,10 @@ test('icsFor builds a calendar event in UTC', () => {
   assert.match(ics, /SUMMARY:D&D night/);
   assert.match(ics, /\r\n/);
 });
+
+test('esc neutralises HTML in anything a player typed', async () => {
+  const { esc } = await import('../../../static/dnd/party-up/party-core.mjs');
+  assert.equal(esc('<img src=x onerror="alert(1)">&\''), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;&amp;&#39;');
+  assert.equal(esc(null), '');
+  assert.equal(esc(5), '5');
+});
