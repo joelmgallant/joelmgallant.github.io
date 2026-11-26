@@ -68,6 +68,14 @@ test('validateHeroUpdate: players set only their own steps, never joelConfirmed'
   assert.match(validateHeroUpdate({}, 'alex'), /nothing/);
 });
 
+test('validateHeroUpdate: players can name their hero, briefly', () => {
+  assert.equal(validateHeroUpdate({ characterName: 'Vex', classLine: 'Tiefling Warlock 5' }, 'alex'), null);
+  assert.match(validateHeroUpdate({ characterName: 'x'.repeat(61) }, 'alex'), /60/);
+  assert.match(validateHeroUpdate({ classLine: 7 }, 'alex'), /classLine/);
+  const patch = heroPatch({}, { characterName: '  Vex  ' }, new Date('2026-11-27T00:00:00Z'));
+  assert.equal(patch.characterName, 'Vex');
+});
+
 test('validateHeroUpdate: alt submissions are bounded and files stay in the sender folder', () => {
   const ok = { alt: { text: 'Tiefling warlock', links: ['https://example.com/a'], files: ['alt/alex/1.jpg'] } };
   assert.equal(validateHeroUpdate(ok, 'alex'), null);

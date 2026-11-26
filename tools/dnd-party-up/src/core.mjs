@@ -10,6 +10,7 @@ export const MAX_ALT_TEXT = 5000;
 export const MAX_ALT_LINKS = 5;
 export const MAX_ALT_FILES = 5;
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+export const MAX_NAME = 60;
 const PLAYER_STEPS = ['built', 'joined', 'playerConfirmed'];
 const UPLOAD_TYPES = {
   'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'image/gif': 'gif', 'application/pdf': 'pdf',
@@ -94,7 +95,12 @@ function validateAlt(alt, person) {
 export function validateHeroUpdate(body = {}, person) {
   if (!PLAYERS.includes(person)) return 'only players have hero cards';
   const { steps, route, sheetUrl, alt } = body;
-  if (steps === undefined && route === undefined && sheetUrl === undefined && alt === undefined) return 'nothing to update';
+  const fields = ['steps', 'route', 'sheetUrl', 'alt', 'characterName', 'classLine'];
+  if (fields.every((field) => body[field] === undefined)) return 'nothing to update';
+  for (const field of ['characterName', 'classLine']) {
+    const value = body[field];
+    if (value !== undefined && value !== null && (typeof value !== 'string' || value.trim().length > MAX_NAME)) return `${field} must be text of at most ${MAX_NAME} characters`;
+  }
   if (steps !== undefined) {
     if (typeof steps !== 'object' || steps === null) return 'steps must be an object';
     for (const [name, value] of Object.entries(steps)) {
@@ -115,6 +121,9 @@ export function heroPatch(existing = {}, body, now) {
   if (body.steps) patch.steps = { ...(existing.steps ?? {}), ...body.steps };
   if (body.route !== undefined) patch.route = body.route;
   if (body.sheetUrl !== undefined) patch.sheetUrl = body.sheetUrl;
+  for (const field of ['characterName', 'classLine']) {
+    if (body[field] !== undefined) patch[field] = body[field] === null ? null : body[field].trim() || null;
+  }
   if (body.alt) {
     patch.alt = { text: (body.alt.text ?? '').trim(), links: body.alt.links ?? [], files: body.alt.files ?? [], sentAt: stamp };
   }
