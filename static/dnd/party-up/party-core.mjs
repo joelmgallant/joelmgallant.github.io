@@ -128,3 +128,7 @@ export function icsFor({ startUtc, hours }, title) {
     'END:VEVENT', 'END:VCALENDAR', '',
   ].join('\r\n');
 }
+
+const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+/** Escapes text for HTML content and quoted attributes. */
+export const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ENTITIES[char]);
