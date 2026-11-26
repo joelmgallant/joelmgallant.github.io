@@ -119,11 +119,11 @@ export function statusLine(hero) {
 // --- calendar ---------------------------------------------------------------------
 const icsStamp = (time) => new Date(time).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
-export function icsFor({ startUtc, hours }, title) {
+export function icsFor({ startUtc, hours }, title, now = new Date()) {
   const start = Date.parse(startUtc);
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//joelmgallant.com//party-up//EN', 'BEGIN:VEVENT',
-    `UID:${icsStamp(start)}@party-up.joelmgallant.com`, `DTSTAMP:${icsStamp(start)}`,
+    `UID:${icsStamp(start)}@party-up.joelmgallant.com`, `DTSTAMP:${icsStamp(now.getTime())}`,
     `DTSTART:${icsStamp(start)}`, `DTEND:${icsStamp(start + hours * 3_600_000)}`, `SUMMARY:${title}`,
     'END:VEVENT', 'END:VCALENDAR', '',
   ].join('\r\n');

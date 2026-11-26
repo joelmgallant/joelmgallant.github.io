@@ -11,6 +11,7 @@ export const MAX_ALT_LINKS = 5;
 export const MAX_ALT_FILES = 5;
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 export const MAX_NAME = 60;
+export const MAX_URL = 2000;
 const PLAYER_STEPS = ['built', 'joined', 'playerConfirmed'];
 const UPLOAD_TYPES = {
   'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'image/gif': 'gif', 'application/pdf': 'pdf',
@@ -33,12 +34,21 @@ export function personForKey(key, hashes) {
   return null;
 }
 
-const halifaxFormat = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Halifax', year: 'numeric', month: '2-digit', day: '2-digit',
-});
+const dateIn = (timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+const halifaxFormat = dateIn('America/Halifax');
+const vancouverFormat = dateIn('America/Vancouver');
 
 /** The calendar date in Halifax for an instant, as YYYY-MM-DD. */
 export const halifaxDate = (instant) => halifaxFormat.format(instant);
+
+/** Whether an instant falls in the Monday-to-Sunday week in Halifax or in Vancouver (a late Sunday out west is Monday here). */
+export function inWeek(instant, week) {
+  const last = addDays(week, 6);
+  return [halifaxFormat, vancouverFormat].some((format) => {
+    const day = format.format(instant);
+    return day >= week && day <= last;
+  });
+}
 
 export function addDays(isoDate, days) {
   return new Date(Date.parse(`${isoDate}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
@@ -72,10 +82,9 @@ export function validateWeekProposal(start, today) {
 export function validateSlotProposal({ startUtc, hours } = {}, lockedWeek) {
   if (!isInstant(startUtc)) return 'startUtc must be an ISO date-time';
   const start = new Date(startUtc);
-  if (start.getUTCMinutes() % 15 || start.getUTCSeconds()) return 'start on a 15 minutes boundary';
+  if (start.getUTCMinutes() % 15 || start.getUTCSeconds() || start.getUTCMilliseconds()) return 'start on a 15 minutes boundary';
   if (!Number.isInteger(hours) || hours < 1 || hours > 8) return 'hours must be a whole number from 1 to 8';
-  const day = halifaxDate(start);
-  if (day < lockedWeek || day > addDays(lockedWeek, 6)) return 'that time is outside the locked week';
+  if (!inWeek(start, lockedWeek)) return 'that time is outside the locked week';
   return null;
 }
 
@@ -85,6 +94,7 @@ function validateAlt(alt, person) {
   const links = alt.links ?? [];
   if (!Array.isArray(links) || links.length > MAX_ALT_LINKS) return `at most ${MAX_ALT_LINKS} links`;
   if (!links.every(isHttpUrl)) return 'links must be http or https URLs';
+  if (!links.every((link) => link.length <= MAX_URL)) return `links must be at most ${MAX_URL} characters`;
   const files = alt.files ?? [];
   if (!Array.isArray(files) || files.length > MAX_ALT_FILES) return `at most ${MAX_ALT_FILES} files`;
   if (!files.every((key) => typeof key === 'string' && key.startsWith(`alt/${person}/`) && !key.includes('..'))) return 'files must be your own uploads';
@@ -109,7 +119,7 @@ export function validateHeroUpdate(body = {}, person) {
     }
   }
   if (route !== undefined && route !== null && !ROUTES.includes(route)) return 'route must be ddb, alt or null';
-  if (sheetUrl !== undefined && sheetUrl !== null && !isHttpUrl(sheetUrl)) return 'sheetUrl must be an http or https URL';
+  if (sheetUrl !== undefined && sheetUrl !== null && (!isHttpUrl(sheetUrl) || sheetUrl.length > MAX_URL)) return `sheetUrl must be an http or https URL of at most ${MAX_URL} characters`;
   if (alt !== undefined) return validateAlt(alt, person);
   return null;
 }

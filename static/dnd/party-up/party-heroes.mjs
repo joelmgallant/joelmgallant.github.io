@@ -19,10 +19,20 @@ function deadline(board, now) {
   const { heroesDue, prepDays } = board.config;
   if (!heroesDue) return '';
   const left = daysLeft(heroesDue, now);
-  const count = left < 0
-    ? `<div class="count over">Overdue<small>${-left} day${left === -1 ? '' : 's'} late</small></div>`
-    : `<div class="count">${left}<small>day${left === 1 ? '' : 's'} left</small></div>`;
+  const { confirmed, total } = readiness(board.heroes);
   const zones = twoZones(heroesDue, board.me);
+  let count = `<div class="count">${left}<small>day${left === 1 ? '' : 's'} left</small></div>`;
+  let headline = `Heroes due ${zones.local.day}`;
+  let line = `Joel needs ${prepDays} day${prepDays === 1 ? '' : 's'} after that to write your hero into the story, so weeks inside that window are off the table.`;
+  if (confirmed === total) {
+    count = '<div class="count">✓<small>all in</small></div>';
+    headline = 'Every hero is in';
+    line = "Joel's writing the party into the story.";
+  } else if (left < 0) {
+    count = '<div class="count">✎<small>prep time</small></div>';
+    headline = `Heroes were due ${zones.local.day}`;
+    line = "Joel's prep window is underway.";
+  }
   const halifaxDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Halifax', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(heroesDue));
   const dmSet = board.isDm ? `<form class="dm-set" data-form="config">
       <label class="field">Heroes due (Halifax, 11:59 p.m.)<input type="date" name="due" value="${halifaxDay}" required></label>
@@ -30,29 +40,29 @@ function deadline(board, now) {
       <button class="btn small ghost" type="submit">Save</button></form>` : '';
   return `<div class="due-row">
     <div class="deadline">${count}
-      <div><h3>Heroes due ${zones.local.day}</h3><div class="tz">${zones.html}</div>
-        <p>Joel needs ${prepDays} day${prepDays === 1 ? '' : 's'} after that to write your hero into the story, so weeks inside that window are off the table.</p></div>
+      <div><h3>${headline}</h3><div class="tz">${zones.html}</div><p>${line}</p></div>
       ${dmSet}</div>
     <figure class="dm-fig"><img src="${DM_PORTRAIT.src}" alt="${esc(DM_PORTRAIT.alt)}" width="480" height="480"><figcaption>Your DM</figcaption></figure>
   </div>`;
 }
 
-function meter(heroes) {
+function meter(heroes, pastDue) {
   const { confirmed, total } = readiness(heroes);
   const pips = Object.values(heroes).map((hero) => {
     if (hero.steps.joelConfirmed) return '<div class="pip on"></div>';
     return hero.steps.built || hero.route ? '<div class="pip half"></div>' : '<div class="pip"></div>';
   }).join('');
-  const line = confirmed === total ? 'The whole party is in. Let\'s play.' : 'Plenty of time. Ticks fill in as each hero lands.';
+  const line = confirmed === total ? 'The whole party is in. Let\'s play.' : `${pastDue ? '' : 'Plenty of time. '}Ticks fill in as each hero lands.`;
   return `<div class="meter"><div class="pips" aria-hidden="true">${pips}</div><div><b>${confirmed} of ${total}</b></div>
     <p>heroes locked in<br><span class="waiting">${line}</span></p></div>`;
 }
 
 const tile = (item) => `<a class="tile ${item.cls}" href="${item.href}">${item.icon}<span><b>${item.title}</b><small>${item.sub}</small></span></a>`;
 
-function ownActions(hero, board, dueDay) {
+function ownActions(hero, board, dueDay, pastDue) {
   const steps = hero.steps;
-  const due = `<div class="nag">Due ${dueDay}.</div>`;
+  const dueText = pastDue ? `This was due ${dueDay}. Joel will still take it.` : `Due ${dueDay}.`;
+  const due = `<div class="nag">${dueText}</div>`;
   if (steps.joelConfirmed) return '<div class="status">Locked in. See you at the table.</div>';
   if (hero.route === 'alt') {
     return `<button class="btn" type="button" data-action="open-alt">${hero.alt?.sentAt ? 'Update what you sent' : 'Open the form'}</button>
@@ -60,7 +70,7 @@ function ownActions(hero, board, dueDay) {
   }
   if (!hero.route && !steps.built) {
     return `<a class="btn b" href="${DDB_BUILDER}" target="_blank" rel="noopener" data-action="route" data-route="ddb">Build on D&amp;D Beyond</a>
-      <button class="btn" type="button" data-action="route" data-route="alt">Send Joel something</button><div class="nag">Either works. Due ${dueDay}.</div>`;
+      <button class="btn" type="button" data-action="route" data-route="alt">Send Joel something</button><div class="nag">Either works. ${dueText}</div>`;
   }
   if (!steps.built) {
     return `<form class="mini-form" data-form="built">
@@ -74,16 +84,16 @@ function ownActions(hero, board, dueDay) {
   if (!steps.joined) {
     return `<a class="btn" href="${CAMPAIGN_INVITE}" target="_blank" rel="noopener">Join the campaign</a>
       <button class="btn ghost" type="button" data-action="step" data-step="joined">I've joined</button>
-      <div class="nag">Your sheet's done. This is the last step. Due ${dueDay}.</div>`;
+      <div class="nag">Your sheet's done. This is the last step. ${dueText}</div>`;
   }
   if (hero.needsCheck && !steps.playerConfirmed) {
     return `<button class="btn" type="button" data-action="step" data-step="playerConfirmed">Yep, ${esc(hero.characterName ?? 'my hero')}'s up to date</button>
-      <div class="nag">Your last step. Due ${dueDay}.</div>`;
+      <div class="nag">Your last step. ${dueText}</div>`;
   }
   return '<div class="status">All set. Joel\'s giving it a read.</div>';
 }
 
-function card(person, hero, board, dueDay) {
+function card(person, hero, board, dueDay, pastDue) {
   const cast = CAST[person];
   const isMe = board.me === person;
   const stamp = heroStamp(hero);
@@ -92,11 +102,11 @@ function card(person, hero, board, dueDay) {
     : `<div class="art">${D20}<span class="note">portrait to come</span></div>`;
   const steps = heroSteps(hero, NAMES[person]).map((step, index, all) => {
     const firstOpen = all.findIndex((candidate) => !candidate.done);
-    const cls = step.done ? 'done' : index === firstOpen ? 'todo' : 'later';
+    const cls = step.done ? 'done' : isMe && index === firstOpen ? 'todo' : 'later';
     return `<li class="${cls}"><span class="box">${step.done ? '✓' : ''}</span>${esc(step.label)}</li>`;
   }).join('');
   const sheet = hero.sheetUrl ? `<div class="links"><a href="${esc(hero.sheetUrl)}" target="_blank" rel="noopener">D&amp;D Beyond sheet</a></div>` : '';
-  const actions = isMe ? ownActions(hero, board, dueDay) : `<div class="status">${statusLine(hero)}</div>`;
+  const actions = isMe ? ownActions(hero, board, dueDay, pastDue) : `<div class="status">${statusLine(hero)}</div>`;
   const dm = board.isDm ? `<div class="dm-row"><button class="btn small ${hero.steps.joelConfirmed ? 'ghost' : ''}" type="button" data-action="confirm" data-person="${person}" data-value="${!hero.steps.joelConfirmed}">${hero.steps.joelConfirmed ? 'Undo sign-off' : 'Mark confirmed'}</button></div>` : '';
   return `<article class="card${isMe ? ' me' : ''}">
     <span class="stamp ${STAMP_CLASS[stamp]}">${stamp}</span>${art}
@@ -116,7 +126,7 @@ function altForm(hero) {
     <label class="field">Paste it<textarea name="text" maxlength="5000" placeholder="Race, class, stats, backstory, whatever you've got.">${esc(alt.text ?? '')}</textarea></label>
     <label class="field">Links (one per line, up to 5)<textarea name="links" rows="3" placeholder="https://…">${esc((alt.links ?? []).join('\n'))}</textarea></label>
     <label class="field">Photos or PDFs (up to 5 in total, 10 MB each)<input type="file" name="files" accept="image/*,application/pdf" multiple></label>
-    ${files ? `<ul class="filelist">${files}</ul>` : ''}
+    ${files ? `<ul class="filelist">${files}</ul><label class="field"><span><input type="checkbox" name="replace"> Replace the files I sent before</span></label>` : ''}
     <div class="row"><button class="btn" type="submit">Send to Joel</button>${alt.sentAt ? '<span class="sent">Sent. Joel has it. ✓</span>' : ''}</div>
   </form>`;
 }
@@ -136,14 +146,15 @@ function inbox(board) {
 
 export function heroesSection(board, { now, altOpen }) {
   const dueDay = board.config.heroesDue ? twoZones(board.config.heroesDue, board.me).local.day : 'soon';
+  const pastDue = Boolean(board.config.heroesDue) && daysLeft(board.config.heroesDue, now) < 0;
   const myHero = board.heroes[board.me];
   const showAlt = myHero && !myHero.steps.joelConfirmed && (altOpen || myHero.route === 'alt');
   return `<section>
     <span class="step">Job 1 · Heroes</span>
     <h2>Our heroes</h2>
     <p class="lede">Build on <a href="${DDB_BUILDER}" target="_blank" rel="noopener">D&amp;D Beyond</a> and join the campaign, or send Joel whatever you've got (notes, a photo of a sheet, a link) and he'll convert it. Stuck on a choice? The <a href="../">character pages</a> walk through a few.</p>
-    ${deadline(board, now)}${meter(board.heroes)}
-    <div class="cards">${PLAYERS.map((person) => card(person, board.heroes[person], board, dueDay)).join('')}</div>
+    ${deadline(board, now)}${meter(board.heroes, pastDue)}
+    <div class="cards">${PLAYERS.map((person) => card(person, board.heroes[person], board, dueDay, pastDue)).join('')}</div>
     ${showAlt ? altForm(myHero) : ''}${board.isDm ? inbox(board) : ''}
   </section>`;
 }

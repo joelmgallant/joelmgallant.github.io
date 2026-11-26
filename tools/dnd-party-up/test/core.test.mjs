@@ -44,16 +44,19 @@ test('validateWeekProposal wants a Monday whose week is not over', () => {
   assert.match(validateWeekProposal(undefined, today), /date/);
 });
 
-test('validateSlotProposal keeps slots inside the locked week (Halifax days)', () => {
+test('validateSlotProposal keeps slots inside the locked week (Halifax or Vancouver days)', () => {
   const week = '2026-12-14';
   assert.equal(validateSlotProposal({ startUtc: '2026-12-19T23:00:00Z', hours: 4 }, week), null);
   // Sun Dec 20, 23:00 Halifax = Dec 21 03:00 UTC: still inside the week
   assert.equal(validateSlotProposal({ startUtc: '2026-12-21T03:00:00Z', hours: 4 }, week), null);
-  // Mon Dec 21 00:30 Halifax: next week
-  assert.match(validateSlotProposal({ startUtc: '2026-12-21T04:30:00Z', hours: 4 }, week), /week/);
+  // Mon Dec 21 00:30 Halifax is still Sunday 21:30 in Vancouver: accepted (a late Sunday out west)
+  assert.equal(validateSlotProposal({ startUtc: '2026-12-21T04:30:00Z', hours: 4 }, week), null);
+  // Mon Dec 21 08:00 Halifax / 05:00 Vancouver: next week in both cities
+  assert.match(validateSlotProposal({ startUtc: '2026-12-21T12:00:00Z', hours: 4 }, week), /week/);
   assert.match(validateSlotProposal({ startUtc: '2026-12-19T23:07:00Z', hours: 4 }, week), /15 minutes/);
   assert.match(validateSlotProposal({ startUtc: '2026-12-19T23:00:00Z', hours: 9 }, week), /hours/);
   assert.match(validateSlotProposal({ startUtc: 'soon', hours: 4 }, week), /startUtc/);
+  assert.match(validateSlotProposal({ startUtc: '2026-12-19T23:00:00.500Z', hours: 4 }, week), /15 minutes/);
 });
 
 test('validateHeroUpdate: players set only their own steps, never joelConfirmed', () => {
@@ -82,6 +85,8 @@ test('validateHeroUpdate: alt submissions are bounded and files stay in the send
   assert.match(validateHeroUpdate({ alt: { text: 'x'.repeat(5001) } }, 'alex'), /5000/);
   assert.match(validateHeroUpdate({ alt: { links: Array(6).fill('https://e.com') } }, 'alex'), /5 links/);
   assert.match(validateHeroUpdate({ alt: { links: ['ftp://e.com'] } }, 'alex'), /http/);
+  assert.match(validateHeroUpdate({ alt: { links: [`https://e.com/${'x'.repeat(2001)}`] } }, 'alex'), /2000/);
+  assert.match(validateHeroUpdate({ sheetUrl: `https://e.com/${'x'.repeat(2001)}` }, 'alex'), /sheetUrl/);
   assert.match(validateHeroUpdate({ alt: { files: ['alt/robyn/1.jpg'] } }, 'alex'), /files/);
   assert.match(validateHeroUpdate({ alt: { files: Array(6).fill('alt/alex/1.jpg') } }, 'alex'), /5 files/);
 });

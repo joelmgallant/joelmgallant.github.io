@@ -2,7 +2,7 @@
 import { createApi } from './party-api.mjs';
 import { PHB_URL, TABLE_URL } from './party-cast.mjs';
 import { heroesSection } from './party-heroes.mjs';
-import { HALIFAX, icsFor, parseJoinKey, wallTimeToUtc, zoneFor } from './party-core.mjs';
+import { HALIFAX, esc, icsFor, parseJoinKey, wallTimeToUtc, zoneFor } from './party-core.mjs';
 import { nightSection, weekSection } from './party-votes.mjs';
 
 const KEY_STORE = 'party-up-key';
@@ -91,9 +91,10 @@ function onClick(api, event) {
 }
 
 async function sendAlt(api, form) {
-  const existing = (state.board.heroes[state.board.me].alt?.files ?? []).map((file) => file.key);
+  const replace = form.elements.replace?.checked;
+  const existing = replace ? [] : (state.board.heroes[state.board.me].alt?.files ?? []).map((file) => file.key);
   const picked = [...form.elements.files.files];
-  if (existing.length + picked.length > 5) throw new Error('Up to 5 files in total. Send fewer, or start fresh with new ones.');
+  if (existing.length + picked.length > 5) throw new Error('Up to 5 files in total. Tick "Replace the files I sent before" to start over.');
   const uploaded = [];
   for (const file of picked) uploaded.push(await api.upload(file));
   const links = form.elements.links.value.split('\n').map((line) => line.trim()).filter(Boolean);
@@ -135,7 +136,7 @@ async function start() {
       try { localStorage.removeItem(KEY_STORE); } catch { /* nothing stored */ }
       return gate("That link didn't work. Ask Joel for a fresh one.");
     }
-    return gate(`Couldn't reach the table: ${error.message}. Try again in a minute.`);
+    return gate(`Couldn't reach the table: ${esc(error.message)}. Try again in a minute.`);
   }
   render();
   app.addEventListener('click', (event) => onClick(api, event));

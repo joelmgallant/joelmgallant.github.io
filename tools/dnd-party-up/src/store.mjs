@@ -51,6 +51,23 @@ export function createStore(tableName, client = DynamoDBDocumentClient.from(new 
       }));
       return withoutPk(Attributes);
     },
+    /** Sets only the named steps, so concurrent step changes can't overwrite each other. */
+    async setSteps(sk, steps) {
+      const names = Object.keys(steps);
+      try {
+        const { Attributes } = await client.send(new UpdateCommand({
+          TableName: tableName, Key: { pk: PK, sk },
+          UpdateExpression: `SET ${names.map((_, index) => `steps.#s${index} = :s${index}`).join(', ')}`,
+          ExpressionAttributeNames: Object.fromEntries(names.map((name, index) => [`#s${index}`, name])),
+          ExpressionAttributeValues: Object.fromEntries(names.map((name, index) => [`:s${index}`, steps[name]])),
+          ReturnValues: 'ALL_NEW',
+        }));
+        return withoutPk(Attributes);
+      } catch (error) {
+        if (error.name !== 'ValidationException') throw error;
+        return this.merge(sk, { steps }); // no steps map yet: create it
+      }
+    },
     /** Records one person's vote on an existing week or slot; null if the item doesn't exist. */
     setVote(sk, person, value) {
       return conditional(new UpdateCommand({

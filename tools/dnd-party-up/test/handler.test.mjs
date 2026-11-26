@@ -21,6 +21,12 @@ export function fakeStore(seed = []) {
       items.set(sk, { ...(items.get(sk) ?? { sk }), ...structuredClone(fields) });
       return structuredClone(items.get(sk));
     },
+    async setSteps(sk, steps) {
+      const item = items.get(sk) ?? { sk };
+      item.steps = { ...(item.steps ?? {}), ...steps };
+      items.set(sk, item);
+      return structuredClone(item);
+    },
     async setVote(sk, person, value) {
       if (!items.has(sk)) return null;
       const item = items.get(sk);
@@ -83,7 +89,7 @@ test('GET /board returns config, heroes, weeks and who is asking', async () => {
 
 test('players never see another player\'s alt submission; the DM gets signed file links', async () => {
   const { call } = setup();
-  assert.equal((await call('GET', '/board', { as: 'robyn' })).body.heroes.alex.alt, undefined);
+  assert.deepEqual((await call('GET', '/board', { as: 'robyn' })).body.heroes.alex.alt, { sentAt: '2026-11-26T00:00:00.000Z' }, 'others only learn that something was sent');
   const own = (await call('GET', '/board', { as: 'alex' })).body.heroes.alex.alt;
   assert.equal(own.text, 'secret plan');
   assert.deepEqual(own.files, [{ key: 'alt/alex/a.jpg', name: 'a.jpg' }]);
@@ -188,4 +194,44 @@ test('unknown routes 404 and bad JSON 400', async () => {
   const handler = createHandler({ store: fakeStore(SEED), media: fakeMedia, hashes: HASHES, now: () => NOW });
   const response = await handler({ requestContext: { http: { method: 'PUT' } }, rawPath: '/vote', headers: { authorization: 'Bearer alex-key' }, body: '{oops' });
   assert.equal(response.statusCode, 400);
+});
+
+test('nights from a previously locked week disappear and can\'t be voted on or locked', async () => {
+  const { call } = setup([...SEED, { sk: 'WEEK#2026-12-21', start: '2026-12-21', proposedBy: 'joel', votes: {} }]);
+  await call('POST', '/lock', { as: 'joel', body: { kind: 'week', id: '2026-12-14' } });
+  await call('POST', '/propose', { as: 'robyn', body: { kind: 'slot', startUtc: '2026-12-19T23:00:00Z', hours: 4 } });
+  await call('POST', '/lock', { as: 'joel', body: { kind: 'week', id: '2026-12-21' } });
+  assert.deepEqual((await call('GET', '/board', { as: 'alex' })).body.slots, []);
+  assert.equal((await call('PUT', '/vote', { as: 'alex', body: { kind: 'slot', id: '2026-12-19T23:00:00.000Z', value: 'yes' } })).status, 409);
+  assert.equal((await call('POST', '/lock', { as: 'joel', body: { kind: 'slot', id: '2026-12-19T23:00:00.000Z' } })).status, 409);
+});
+
+test('a late Sunday in Vancouver counts as inside the week', async () => {
+  const { call } = setup();
+  await call('POST', '/lock', { as: 'joel', body: { kind: 'week', id: '2026-12-14' } });
+  // Sun Dec 20, 21:00 Vancouver (UTC-7) = Mon Dec 21, 00:00 Halifax
+  const response = await call('POST', '/propose', { as: 'robyn', body: { kind: 'slot', startUtc: '2026-12-21T04:00:00Z', hours: 3 } });
+  assert.equal(response.status, 200, response.body.error);
+  assert.equal(response.body.slots.length, 1);
+});
+
+test('once Joel signs off, the hero is frozen until he undoes it', async () => {
+  const { call } = setup();
+  await call('PUT', '/confirm', { as: 'joel', body: { person: 'aileen', confirmed: true } });
+  assert.equal((await call('PUT', '/hero', { as: 'aileen', body: { steps: { joined: true } } })).status, 409);
+  await call('PUT', '/confirm', { as: 'joel', body: { person: 'aileen', confirmed: false } });
+  assert.equal((await call('PUT', '/hero', { as: 'aileen', body: { steps: { joined: true } } })).status, 200);
+});
+
+test('step writes touch only the named steps', async () => {
+  const calls = [];
+  const store = fakeStore(SEED);
+  const original = store.setSteps;
+  store.setSteps = async (sk, steps) => { calls.push([sk, steps]); return original(sk, steps); };
+  store.merge = ((merge) => async (sk, fields) => { assert.equal(fields.steps, undefined, 'never rewrite the whole steps map'); return merge(sk, fields); })(store.merge);
+  const handler = createHandler({ store, media: fakeMedia, hashes: HASHES, now: () => NOW });
+  const event = (as, method, path, body) => ({ requestContext: { http: { method } }, rawPath: path, headers: { authorization: `Bearer ${as}-key` }, body: JSON.stringify(body) });
+  assert.equal((await handler(event('aileen', 'PUT', '/hero', { steps: { joined: true } }))).statusCode, 200);
+  assert.equal((await handler(event('joel', 'PUT', '/confirm', { person: 'robyn', confirmed: true }))).statusCode, 200);
+  assert.deepEqual(calls, [['HERO#aileen', { joined: true }], ['HERO#robyn', { joelConfirmed: true }]]);
 });

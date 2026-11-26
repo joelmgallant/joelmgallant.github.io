@@ -56,14 +56,14 @@ export function weekSection(board, { now }) {
     const flag = locked ? '<span class="flag locked">locked in</span>' : soon ? '<span class="flag soon">too soon to prep</span>' : week === lead ? '<span class="flag">front-runner</span>' : '';
     const lockButton = !board.isDm ? '' : locked
       ? '<button class="lock-btn" type="button" data-action="lock" data-kind="week" data-id="">Unlock</button>'
-      : open ? `<button class="lock-btn" type="button" data-action="lock" data-kind="week" data-id="${week.id}">Lock</button>` : '';
+      : open ? `<button class="lock-btn" type="button" data-action="lock" data-kind="week" data-id="${esc(week.id)}">Lock</button>` : '';
     const title = week.proposedBy === 'joel' ? 'Week of' : `Week of · ${NAMES[week.proposedBy] ?? ''}'s pick`;
     return `<div class="board-row${week === lead ? ' lead' : ''}${soon ? ' soon' : ''}${locked ? ' locked' : ''}" role="row">
       <div class="wk"><small>${esc(title)}</small><b>${weekLabel(week.start)}</b>${flag}</div>
       ${PEOPLE.map((person) => cell(week, 'week', person, board, open)).join('')}${score(week, lockButton)}</div>`;
   }).join('');
   const propose = open ? `<form class="propose" data-form="propose-week">
-      <label class="field">Another week<select name="start">${openMondays(board, now).map((monday) => `<option value="${monday}">${weekLabel(monday)}</option>`).join('')}</select></label>
+      <label class="field">Another week<select name="start">${openMondays(board, now).map((monday) => `<option value="${esc(monday)}">${weekLabel(monday)}</option>`).join('')}</select></label>
       <button class="btn ghost small" type="submit">+ Propose it</button></form>` : '';
   return `<section>
     <span class="step">Job 2 · Stage 1 of 2</span>
@@ -94,7 +94,7 @@ export function nightSection(board) {
   const intro = '<span class="step">Job 2 · Stage 2 of 2</span><h2>Pick the night</h2>';
   if (!lockedWeek) {
     return `<section>${intro}<p class="lede">Anyone proposes a day and start time in the locked week, same voting. Every time shows in Halifax and Vancouver, yours first.</p>
-      <div class="sealed"><div class="seal"><b>Opens when the week's locked</b><span>Joel locks it once everyone's voted</span></div></div></section>`;
+      <div class="sealed"><div class="seal"><b>Opens when the week's locked</b><span>Joel locks a week, then this opens</span></div></div></section>`;
   }
   const open = !lockedSlot;
   const slots = board.slots;

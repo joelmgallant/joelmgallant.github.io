@@ -37,3 +37,11 @@ test('create returns the item it wrote; board pages through every item under BOA
   assert.deepEqual(await createStore('t', paging).board(), [{ sk: 'CONFIG' }, { sk: 'HERO#alex' }]);
   assert.equal(paging.sent[0].input.ExpressionAttributeValues[':pk'], 'BOARD');
 });
+
+test('setSteps sets each named step inside the steps map', async () => {
+  const client = fakeClient(() => ({ Attributes: { pk: 'BOARD', sk: 'HERO#alex', steps: { joined: true } } }));
+  await createStore('t', client).setSteps('HERO#alex', { joined: true, built: false });
+  const input = client.sent[0].input;
+  assert.equal(input.UpdateExpression, 'SET steps.#s0 = :s0, steps.#s1 = :s1');
+  assert.deepEqual(input.ExpressionAttributeNames, { '#s0': 'joined', '#s1': 'built' });
+});
