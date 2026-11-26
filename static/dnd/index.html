@@ -26,7 +26,7 @@ header { margin-bottom: 1.8rem; }
 header h1 { font: italic 400 2rem/1.1 var(--type); margin: 0 0 .4rem; }
 header p { margin: 0; color: var(--soft); }
 
-.page { display: block; text-decoration: none; padding: 1.5rem 1.4rem 1.4rem; margin-bottom: 1rem; transition: transform .15s ease; }
+.page { display: grid; grid-template-columns: 1fr auto; gap: 0 1.2rem; align-items: center; text-decoration: none; padding: 1.5rem 1.4rem 1.4rem; margin-bottom: 1rem; transition: transform .15s ease; }
 .page:hover { transform: translateX(4px); }
 .page:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .page h2 { margin: 0 0 .35rem; font-weight: 400; }
@@ -52,6 +52,11 @@ header p { margin: 0; color: var(--soft); }
 .agatha .note { font: 500 1.35rem/1.2 "Caveat", "Bradley Hand", cursive; color: #b2463a; margin-top: .3rem; }
 .agatha .go { text-decoration-color: #3e5b37; }
 
+.page .thumb { grid-row: 1 / span 4; grid-column: 2; width: clamp(4.5rem, 16vw, 6.5rem); height: auto; display: block; }
+.druid .thumb { border: 1.5px solid #1f2a22; padding: .25rem; background: #fbf9f1; transform: rotate(-2deg); }
+.agatha .thumb { padding: .25rem .25rem .9rem; background: #fbf6e8; box-shadow: 0 4px 10px rgba(0,0,0,.25); transform: rotate(3deg); }
+.arcane .thumb { width: clamp(4.5rem, 16vw, 6rem); }
+.page > *:not(.thumb) { grid-column: 1; }
 footer { margin-top: 2rem; font-size: .88rem; color: var(--soft); }
 @media (max-width: 40rem) {
   .shelf { padding-top: 2rem; }
@@ -70,12 +75,14 @@ footer { margin-top: 2rem; font-size: .88rem; color: var(--soft); }
 </header>
 
 <a class="page druid" href="druid-1-to-5/">
+  <img class="thumb" src="img/pobbly-wobbles-small.jpg" alt="" width="256" height="256">
   <h2>Druid, <i>levels 1 to 5</i></h2>
   <p>Wild Shape, the four circles, and every new spell up to level 3, one level at a time.</p>
   <span class="go">Open the field notes</span>
 </a>
 
 <a class="page arcane" href="arcane-trio/">
+  <svg class="thumb sigil" viewBox="0 0 100 100" aria-hidden="true" style="width:5.5rem;height:5.5rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M48 90 L30 80 L22 62 L33 44 L40 27 L52 8 L62 28 L75 47 L76 68 L66 84 Z"/><path d="M48 74 L41 60 L51 46 L58 61 Z"/></g><g fill="#ece4cf"><circle cx="48" cy="90" r="2.2"/><circle cx="30" cy="80" r="1.8"/><circle cx="22" cy="62" r="2.4"/><circle cx="33" cy="44" r="1.8"/><circle cx="40" cy="27" r="2"/><circle cx="62" cy="28" r="2"/><circle cx="75" cy="47" r="2.4"/><circle cx="76" cy="68" r="1.8"/><circle cx="66" cy="84" r="2"/><circle cx="48" cy="74" r="1.6"/><circle cx="41" cy="60" r="1.4"/><circle cx="58" cy="61" r="1.4"/></g><circle cx="52" cy="8" r="4.2" fill="#d8b25a"/><circle cx="52" cy="8" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg>
   <small>a star chart of</small>
   <h2>Three Spellcasters</h2>
   <p>Sorcerer, Warlock or Wizard? All three side by side at level 5.</p>
@@ -83,6 +90,7 @@ footer { margin-top: 2rem; font-size: .88rem; color: var(--soft); }
 </a>
 
 <a class="page agatha" href="agatha/">
+  <img class="thumb" src="img/agatha-small.jpg" alt="" width="256" height="256">
   <h2>Agatha</h2>
   <p>Dwarf, Life Domain cleric, level 5. Her turn, her numbers, her spells.</p>
   <p class="note">Pull up a stool.</p>

@@ -33,7 +33,14 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
 
 .sheet { max-width: 46rem; margin: 0 auto; padding: 2.5rem max(18px, env(safe-area-inset-right, 0px)) 4rem max(18px, env(safe-area-inset-left, 0px)); }
 
-header { display: grid; gap: 1.2rem; }
+header { display: grid; gap: 1.2rem 2rem; grid-template-columns: 1fr minmax(10rem, 14rem); grid-template-areas: "title title" "label plate" "voice plate"; grid-template-rows: auto auto 1fr; align-items: start; }
+header h1 { grid-area: title; } header .label { grid-area: label; } header .voice { grid-area: voice; }
+.plate { grid-area: plate; margin: .6rem 0 0; background: #fbf9f1; border: 1.5px solid var(--ink); padding: .55rem .55rem .2rem; transform: rotate(-1.6deg); position: relative; box-shadow: 3px 4px 0 var(--paper-shade); }
+.plate img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+.plate figcaption { font: italic 400 .88rem/1.35 var(--old); color: var(--ink-soft); padding: .45rem .1rem .4rem; }
+.plate figcaption b { font-style: normal; color: var(--green); font-weight: 400; }
+.plate::before { content: ""; position: absolute; top: -.55rem; left: 50%; width: .95rem; height: .95rem; margin-left: -.47rem; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d77a52, var(--rust) 60%, #6e3219); box-shadow: 1px 2px 2px rgba(0,0,0,.3); }
+@media (max-width: 40rem) { header { grid-template-columns: 1fr; grid-template-areas: "title" "label" "plate" "voice"; } .plate { max-width: 14rem; justify-self: center; } }
 h1 { font: 400 clamp(2.4rem, 9vw, 4.2rem)/1 var(--old); margin: 0; color: var(--green); }
 h1 i { color: var(--rust); }
 .label { justify-self: start; border: 1.5px solid var(--ink); padding: .6rem .9rem; font-size: .9rem; line-height: 1.45; background: #fbf9f1; }
@@ -146,6 +153,7 @@ li.has-sd { position: relative; }
     <div><span>Rules</span>Player's Handbook (2024)</div>
     <div><span>Pages</span>79 to 89</div>
   </div>
+  <figure class="plate"><img src="../img/pobbly-wobbles.jpg" alt="Pobbly Wobbles, a riso collage portrait: a hairy gnome druid in a leaf wreath before a plum moon, with a hedgehog, an open book, toadstools and a crooked staff" width="720" height="720"><figcaption><b>Fig. 1.</b> Pobbly Wobbles, gnome druid. Observed at our table, hedgehog included.</figcaption></figure>
   <p class="voice">Shoes off. Feel the moss. You've grown four seasons in a single breath, so let's walk through what the forest gave you.</p>
 </header>
 

@@ -46,6 +46,11 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .bill .sub { margin: 0; font-size: 1.05rem; color: var(--cream-soft); }
 .bill .sub b { color: var(--gold); font-weight: 600; }
 
+.sigil { display: block; flex: none; }
+h2.with-sigil { display: flex; align-items: center; gap: .8rem; }
+.sky { display: flex; justify-content: center; gap: clamp(1rem, 6vw, 3.5rem); margin: 1.6rem auto 0; }
+.sky figure { margin: 0; text-align: center; font: italic 400 1rem/1.2 var(--display); color: var(--gold); letter-spacing: .06em; }
+.sky figure .sigil { margin: 0 auto .4rem; }
 .intro { margin: 2rem auto 0; max-width: 40rem; font-size: 1.2rem; }
 .intro em { color: var(--violet); }
 
@@ -162,6 +167,11 @@ li.has-sd { position: relative; }
   <p class="top">Plate V of the arcane sky</p>
   <h1><span>a star chart of</span>Three Spellcasters</h1>
   <p class="sub">Sorcerer, Warlock and Wizard, compared at <b>level 5</b> · 2024 Player's Handbook</p>
+  <div class="sky" aria-hidden="true">
+    <figure><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of a flame" style="width:4.2rem;height:4.2rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M48 90 L30 80 L22 62 L33 44 L40 27 L52 8 L62 28 L75 47 L76 68 L66 84 Z"/><path d="M48 74 L41 60 L51 46 L58 61 Z"/></g><g fill="#ece4cf"><circle cx="48" cy="90" r="2.2"/><circle cx="30" cy="80" r="1.8"/><circle cx="22" cy="62" r="2.4"/><circle cx="33" cy="44" r="1.8"/><circle cx="40" cy="27" r="2"/><circle cx="62" cy="28" r="2"/><circle cx="75" cy="47" r="2.4"/><circle cx="76" cy="68" r="1.8"/><circle cx="66" cy="84" r="2"/><circle cx="48" cy="74" r="1.6"/><circle cx="41" cy="60" r="1.4"/><circle cx="58" cy="61" r="1.4"/></g><circle cx="52" cy="8" r="4.2" fill="#d8b25a"/><circle cx="52" cy="8" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg>The Flame</figure>
+    <figure><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of an eye" style="width:4.2rem;height:4.2rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M8 50 L28 33 L50 26 L72 33 L92 50 L72 67 L50 74 L28 67 Z"/><path d="M50 39 L61 50 L50 61 L39 50 Z"/></g><g fill="#ece4cf"><circle cx="8" cy="50" r="2.4"/><circle cx="28" cy="33" r="1.8"/><circle cx="50" cy="26" r="2.2"/><circle cx="72" cy="33" r="1.8"/><circle cx="92" cy="50" r="2.4"/><circle cx="72" cy="67" r="1.8"/><circle cx="50" cy="74" r="2.2"/><circle cx="28" cy="67" r="1.8"/><circle cx="50" cy="39" r="1.4"/><circle cx="61" cy="50" r="1.4"/><circle cx="50" cy="61" r="1.4"/><circle cx="39" cy="50" r="1.4"/></g><circle cx="50" cy="50" r="4.2" fill="#d8b25a"/><circle cx="50" cy="50" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg>The Eye</figure>
+    <figure><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of a wizard's hat" style="width:4.2rem;height:4.2rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M70 10 L58 16 L50 34 L42 54 L36 70 M58 16 L60 38 L66 70"/><path d="M16 74 L36 70 L66 70 L86 74 L60 82 L36 82 Z"/></g><g fill="#ece4cf"><circle cx="70" cy="10" r="2"/><circle cx="58" cy="16" r="2.2"/><circle cx="50" cy="34" r="1.8"/><circle cx="42" cy="54" r="1.8"/><circle cx="36" cy="70" r="2"/><circle cx="60" cy="38" r="1.6"/><circle cx="66" cy="70" r="2"/><circle cx="16" cy="74" r="2.4"/><circle cx="86" cy="74" r="2.4"/><circle cx="60" cy="82" r="1.8"/><circle cx="36" cy="82" r="1.8"/></g><circle cx="52" cy="52" r="4.2" fill="#d8b25a"/><circle cx="52" cy="52" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg>The Hat</figure>
+  </div>
 </header>
 
 <p class="intro">Look up. <em>Three ways to pull magic out of the sky,</em> and by level 5 they shine very differently. The table below is the whole comparison. Everything after it is detail for when you've narrowed it down.</p>
@@ -199,7 +209,7 @@ li.has-sd { position: relative; }
 </table>
 </div>
 
-<h2>Sorcerer <small>PHB p. 139</small></h2>
+<h2 class="with-sigil"><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of a flame" style="width:2.6rem;height:2.6rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M48 90 L30 80 L22 62 L33 44 L40 27 L52 8 L62 28 L75 47 L76 68 L66 84 Z"/><path d="M48 74 L41 60 L51 46 L58 61 Z"/></g><g fill="#ece4cf"><circle cx="48" cy="90" r="2.2"/><circle cx="30" cy="80" r="1.8"/><circle cx="22" cy="62" r="2.4"/><circle cx="33" cy="44" r="1.8"/><circle cx="40" cy="27" r="2"/><circle cx="62" cy="28" r="2"/><circle cx="75" cy="47" r="2.4"/><circle cx="76" cy="68" r="1.8"/><circle cx="66" cy="84" r="2"/><circle cx="48" cy="74" r="1.6"/><circle cx="41" cy="60" r="1.4"/><circle cx="58" cy="61" r="1.4"/></g><circle cx="52" cy="8" r="4.2" fill="#d8b25a"/><circle cx="52" cy="8" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg><span>Sorcerer <small>PHB p. 139</small></span></h2>
 <p>A sorcerer knows fewer spells but can mess with how they work. Want your spell cast silently, or a bit faster, or aimed at two people at once? That's what sorcery points are for.</p>
 <ul class="moves">
   <li><b>Innate Sorcery</b> (level 1, p. 140). For a minute your spells are harder to resist and easier to hit with. Twice a day.</li>
@@ -243,7 +253,7 @@ li.has-sd { position: relative; }
   <div class="origin"><p><span class="name">Wild Magic</span> <span class="pg">p. 149</span>. Your spells sometimes set off random surges, and now and then you can give yourself advantage on a roll. There's no free spell list with this one.</p></div>
 </div>
 
-<h2>Warlock <small>PHB p. 153</small></h2>
+<h2 class="with-sigil"><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of an eye" style="width:2.6rem;height:2.6rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M8 50 L28 33 L50 26 L72 33 L92 50 L72 67 L50 74 L28 67 Z"/><path d="M50 39 L61 50 L50 61 L39 50 Z"/></g><g fill="#ece4cf"><circle cx="8" cy="50" r="2.4"/><circle cx="28" cy="33" r="1.8"/><circle cx="50" cy="26" r="2.2"/><circle cx="72" cy="33" r="1.8"/><circle cx="92" cy="50" r="2.4"/><circle cx="72" cy="67" r="1.8"/><circle cx="50" cy="74" r="2.2"/><circle cx="28" cy="67" r="1.8"/><circle cx="50" cy="39" r="1.4"/><circle cx="61" cy="50" r="1.4"/><circle cx="50" cy="61" r="1.4"/><circle cx="39" cy="50" r="1.4"/></g><circle cx="50" cy="50" r="4.2" fill="#d8b25a"/><circle cx="50" cy="50" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg><span>Warlock <small>PHB p. 153</small></span></h2>
 <p>A warlock only gets two spell slots, but they're always at full strength and they come back after a short rest. If your group takes a lot of breathers, that adds up fast. Warlocks are also a little tougher, with more hit points and light armor.</p>
 <ul class="moves">
   <li><b>Eldritch Invocations</b> (level 1, p. 153). Permanent magic secrets. You have 5 by level 5. The pacts people talk about (a summoned weapon, a familiar, a book of extra magic) are picked from these.</li>
@@ -298,7 +308,7 @@ li.has-sd { position: relative; }
   </ul></div>
 </div>
 
-<h2>Wizard <small>PHB p. 165</small></h2>
+<h2 class="with-sigil"><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of a wizard's hat" style="width:2.6rem;height:2.6rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M70 10 L58 16 L50 34 L42 54 L36 70 M58 16 L60 38 L66 70"/><path d="M16 74 L36 70 L66 70 L86 74 L60 82 L36 82 Z"/></g><g fill="#ece4cf"><circle cx="70" cy="10" r="2"/><circle cx="58" cy="16" r="2.2"/><circle cx="50" cy="34" r="1.8"/><circle cx="42" cy="54" r="1.8"/><circle cx="36" cy="70" r="2"/><circle cx="60" cy="38" r="1.6"/><circle cx="66" cy="70" r="2"/><circle cx="16" cy="74" r="2.4"/><circle cx="86" cy="74" r="2.4"/><circle cx="60" cy="82" r="1.8"/><circle cx="36" cy="82" r="1.8"/></g><circle cx="52" cy="52" r="4.2" fill="#d8b25a"/><circle cx="52" cy="52" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg><span>Wizard <small>PHB p. 165</small></span></h2>
 <p>The wizard has the most spells by far, all written in a book, and gets to change which ones are ready every morning. Good if you like planning ahead and collecting things.</p>
 <ul class="moves">
   <li><b>The spellbook</b> (level 1, pp. 165–167). It has 14 spells by level 5, and you can copy in spells you find on adventures (2 hours and 50 gp per spell level).</li>
