@@ -64,7 +64,7 @@ Board: one row per week (title, date range), a column per person, an "In" column
 Seed weeks: Dec 14, Dec 21, Dec 28, Jan 4, Jan 11. With the default deadline and prep window, Dec 14 is the earliest week that can lead; earlier weeks aren't seeded, but a proposed one would show as too soon.
 
 ### Job 2, stage 2: Pick the night
-Sealed ("Opens when the week's locked") until Joel locks a week. Then anyone proposes a day + start time inside that week (entered in their own zone; default length 4 h), with the same voting. Each slot shows "Sat, Dec 19 · 7:00 p.m. Halifax · 3:00 p.m. Vancouver", viewer's zone first. Joel locks a slot → a "WE PLAY ON …" banner and an `.ics` download.
+Sealed ("Opens when the week's locked") until Joel locks a week. Then anyone proposes a day + start time inside that week (entered in their own zone; default length 4 h), with the same voting. Each slot shows "Sat, Dec 19 · 7:00 p.m. Halifax · 4:00 p.m. Vancouver", viewer's zone first. (BC stopped changing clocks on 2026-11-01 and stays on UTC-7, so the gap is 3 hours in winter and 4 in summer; all offsets come from the browser's tz data, never hardcoded.) Joel locks a slot → a "WE PLAY ON …" banner and an `.ics` download.
 
 ### Footer
 "This link is yours. Don't forward it: it votes as you." Links: our table on D&D Beyond (`games/8159335`; confirm it's the table for the next adventure), character pages, 2024 PHB.

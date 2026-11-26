@@ -8,7 +8,7 @@ const steps = (built, joined) => ({ built, joined, playerConfirmed: false, joelC
 
 const ITEMS = {
   CONFIG: { heroesDue: '2026-12-04T03:59:00.000Z', prepDays: 4, lockedWeek: null, lockedSlot: null }, // Thu Dec 3, 23:59 Halifax
-  'HERO#robyn': { characterName: 'Agatha', classLine: 'Dwarf Life Cleric 5', route: 'ddb',
+  'HERO#robyn': { characterName: 'Agatha', classLine: 'Dwarf Life Cleric 5', route: 'ddb', needsCheck: true,
     sheetUrl: 'https://www.dndbeyond.com/characters/166580058', steps: steps(true, true) },
   'HERO#alex': { characterName: null, classLine: null, route: null, sheetUrl: null, steps: steps(false, false) },
   'HERO#aileen': { characterName: 'Pobbly Wobbles', classLine: 'Gnome Druid 5', route: 'ddb',
