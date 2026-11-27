@@ -29,7 +29,7 @@ export const CAST = {
   aileen: { portrait: { src: '../img/pobbly-wobbles-small.jpg', alt: 'Pobbly Wobbles, riso collage portrait' }, tiles: [TILES.field] },
 };
 
-/** A slow 16 s loop through six face masks; the poster (first frame) doubles as the still fallback. */
+/** A slow 30 s loop through six face masks (4 s each, 1 s crossfades); the poster (first frame) doubles as the still fallback. */
 export const DM_PORTRAIT = {
   video: '../img/dungeon-master-cycle.mp4',
   poster: '../img/dungeon-master-cycle-poster.jpg',
