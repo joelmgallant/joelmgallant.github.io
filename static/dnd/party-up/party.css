@@ -63,7 +63,7 @@ h2 { font: 900 clamp(1.9rem, 5vw, 2.8rem)/1 var(--display); text-transform: uppe
 .tz .mine { font-weight: 600; background: linear-gradient(transparent 55%, color-mix(in srgb, var(--ink-b) 45%, transparent) 55%); }
 .dm-set { grid-column: 1 / -1; display: flex; gap: .8rem; flex-wrap: wrap; align-items: end; border-top: 2px dashed var(--black); padding-top: .7rem; margin-top: .3rem; }
 .dm-fig { margin: 0; width: clamp(9rem, 22vw, 12.5rem); text-align: center; }
-.dm-fig img { width: 100%; height: auto; display: block; border: 3px solid var(--black); background: var(--paper); transform: rotate(2deg); box-shadow: 5px 5px 0 var(--ink-b); }
+.dm-fig img, .dm-fig video { width: 100%; height: auto; display: block; border: 3px solid var(--black); background: var(--paper); transform: rotate(2deg); box-shadow: 5px 5px 0 var(--ink-b); }
 .dm-fig figcaption { font: 900 1.1rem/1 var(--display); text-transform: uppercase; margin-top: .55rem; }
 @media (max-width: 40rem) { .due-row { grid-template-columns: 1fr; } .deadline { grid-template-columns: 1fr; } .count { justify-self: start; } .dm-fig { justify-self: center; } }
 

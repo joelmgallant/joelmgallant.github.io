@@ -79,3 +79,11 @@ test('icsFor stamps the time the file was made, not the event start', () => {
   assert.match(ics, /DTSTAMP:20261215T100000Z/);
   assert.match(ics, /DTSTART:20261219T230000Z/);
 });
+
+test('the DM portrait is a muted looping video with a poster and an image fallback', () => {
+  const html = heroesSection(board('alex'), { now: BEFORE, altOpen: false });
+  const figure = html.slice(html.indexOf('<figure class="dm-fig"'), html.indexOf('</figure>'));
+  for (const attribute of ['autoplay', 'muted', 'loop', 'playsinline', 'poster="../img/dungeon-master-cycle-poster.jpg"']) assert.match(figure, new RegExp(attribute));
+  assert.match(figure, /<source src="\.\.\/img\/dungeon-master-cycle\.mp4" type="video\/mp4">/);
+  assert.match(figure, /<img src="\.\.\/img\/dungeon-master-cycle-poster\.jpg" alt="The Dungeon Master/);
+});

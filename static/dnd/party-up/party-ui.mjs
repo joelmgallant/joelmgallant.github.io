@@ -29,10 +29,19 @@ const DM_KICKER = 'DM view. You can <em>sign off heroes</em> and <em>lock the we
 const FOOTER = `<footer><span>This link is yours. Don't forward it: it votes as you.</span>
   <span><a href="${TABLE_URL}" target="_blank" rel="noopener">Our table on D&amp;D Beyond</a> · <a href="../">Character pages</a> · <a href="${PHB_URL}" target="_blank" rel="noopener">2024 PHB</a> · DM masks: The Met Open Access (CC0)</span></footer>`;
 
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 function render() {
   const { board } = state;
+  const portrait = app.querySelector('.dm-fig'); // keep the playing video across re-renders so it doesn't restart
   app.innerHTML = `${TITLE}<p class="kicker">${board.isDm ? DM_KICKER : PLAYER_KICKER}</p></header>
     ${heroesSection(board, { now: new Date(), altOpen: state.altOpen })}${weekSection(board, { now: new Date() })}${nightSection(board)}${FOOTER}`;
+  if (portrait) app.querySelector('.dm-fig')?.replaceWith(portrait);
+  if (reducedMotion()) {
+    const video = app.querySelector('.dm-fig video');
+    video?.removeAttribute('autoplay');
+    video?.pause();
+  }
 }
 
 function gate(message) {

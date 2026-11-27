@@ -71,11 +71,16 @@ try {
   await open('alex');
   if (await evaluate(`location.hash !== ''`)) throw new Error('the key stayed in the address bar');
   step('Alex loads; the key is moved out of the address bar');
+  await waitFor(`(() => { const video = document.querySelector('.dm-fig video'); return video && !video.paused && video.currentTime > 0.5; })()`, 'DM portrait video playing');
+  await evaluate(`window.__dmVideo = document.querySelector('.dm-fig video'), true`);
+  step('DM portrait video is playing');
   await click(`button.v[data-kind="week"][data-id="${WEEK}"]`);
   await waitFor(`document.querySelector('button.v[data-kind="week"][data-id="${WEEK}"]').classList.contains('yes')`, 'yes vote');
   await click(`button.v[data-kind="week"][data-id="${WEEK}"]`);
   await waitFor(`document.querySelector('button.v[data-kind="week"][data-id="${WEEK}"]').classList.contains('maybe')`, 'if-needed vote');
   step('Alex taps a week: yes → if needed, saved and re-rendered');
+  if (!(await evaluate(`document.querySelector('.dm-fig video') === window.__dmVideo && !window.__dmVideo.paused`))) throw new Error('the DM video restarted on re-render');
+  step('the same DM video keeps playing through re-renders');
   if (!(await evaluate(`document.querySelector('.waiting-on').textContent.includes("You're in")`))) throw new Error('foot line did not update');
   step('foot line says "You\'re in", no head count for players');
 

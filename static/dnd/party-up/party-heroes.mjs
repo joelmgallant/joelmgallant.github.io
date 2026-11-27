@@ -42,7 +42,8 @@ function deadline(board, now) {
     <div class="deadline">${count}
       <div><h3>${headline}</h3><div class="tz">${zones.html}</div><p>${line}</p></div>
       ${dmSet}</div>
-    <figure class="dm-fig"><img src="${DM_PORTRAIT.src}" alt="${esc(DM_PORTRAIT.alt)}" width="480" height="480"><figcaption>Your DM</figcaption></figure>
+    <figure class="dm-fig"><video autoplay muted loop playsinline preload="metadata" poster="${DM_PORTRAIT.poster}" width="480" height="480" aria-label="${esc(DM_PORTRAIT.label)}">
+      <source src="${DM_PORTRAIT.video}" type="video/mp4"><img src="${DM_PORTRAIT.poster}" alt="${esc(DM_PORTRAIT.alt)}" width="480" height="480"></video><figcaption>Your DM</figcaption></figure>
   </div>`;
 }
 

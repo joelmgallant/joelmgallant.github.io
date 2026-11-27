@@ -29,7 +29,10 @@ export const CAST = {
   aileen: { portrait: { src: '../img/pobbly-wobbles-small.jpg', alt: 'Pobbly Wobbles, riso collage portrait' }, tiles: [TILES.field] },
 };
 
+/** A slow 16 s loop through six face masks; the poster (first frame) doubles as the still fallback. */
 export const DM_PORTRAIT = {
-  src: '../img/dungeon-master.jpg',
-  alt: 'The Dungeon Master: Joel in an orange hood, his face a grinning Noh mask, with eight masks orbiting his head',
+  video: '../img/dungeon-master-cycle.mp4',
+  poster: '../img/dungeon-master-cycle-poster.jpg',
+  label: 'The Dungeon Master: Joel in an orange hood, his face a mask that slowly changes, with eight masks orbiting his head',
+  alt: 'The Dungeon Master: Joel in an orange hood, his face a grinning mask, with masks orbiting his head',
 };
