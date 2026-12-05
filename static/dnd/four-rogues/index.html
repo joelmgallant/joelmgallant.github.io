@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="The four rogue subclasses side by side at level 5, with notes for a goliath, under the 2024 rules.">
+<title>Four Rogues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* An antique celestial atlas plate: night-blue paper, cream and gold ink, a hand-drawn constellation up top, a sparse field of stars behind everything. */
+:root {
+  --night: #0e1430;
+  --night-2: #161e42;
+  --cream: #ece4cf;
+  --cream-soft: #a9a8b8;
+  --gold: #d8b25a;
+  --violet: #b9a4ff;
+  --rule: #34406e;
+  --tip-bg: var(--night-2); --tip-ink: var(--cream); --tip-line: var(--gold);
+  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --type: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--night); }
+body {
+  color: var(--cream); font: 400 1.14rem/1.55 var(--type);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23ece4cf'%3E%3Ccircle cx='12' cy='30' r='.8' opacity='.7'/%3E%3Ccircle cx='70' cy='12' r='.5' opacity='.5'/%3E%3Ccircle cx='140' cy='48' r='1.1' opacity='.8'/%3E%3Ccircle cx='210' cy='20' r='.6' opacity='.5'/%3E%3Ccircle cx='245' cy='90' r='.8' opacity='.6'/%3E%3Ccircle cx='40' cy='120' r='.5' opacity='.4'/%3E%3Ccircle cx='105' cy='150' r='.7' opacity='.6'/%3E%3Ccircle cx='180' cy='130' r='.5' opacity='.45'/%3E%3Ccircle cx='230' cy='190' r='1' opacity='.7'/%3E%3Ccircle cx='20' cy='215' r='.7' opacity='.55'/%3E%3Ccircle cx='90' cy='240' r='.5' opacity='.4'/%3E%3Ccircle cx='160' cy='205' r='.6' opacity='.5'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--night);
+}
+a { color: var(--cream); text-decoration-color: var(--gold); text-underline-offset: .15em; }
+a:hover { color: var(--gold); }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.sheet { max-width: 54rem; margin: 0 auto; padding: 2.5rem max(18px, env(safe-area-inset-right, 0px)) 4rem max(18px, env(safe-area-inset-left, 0px)); }
+
+.bill { border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: 5px; padding: 1.4rem 1.4rem 1.5rem; text-align: center; display: grid; gap: .5rem; background: color-mix(in srgb, var(--night-2) 80%, transparent); }
+.bill svg { width: min(22rem, 100%); height: auto; justify-self: center; }
+.bill .top { font: italic 400 1rem/1.3 var(--type); color: var(--cream-soft); margin: 0; letter-spacing: .04em; }
+.bill h1 { font: 500 clamp(2.3rem, 9vw, 4.8rem)/.95 var(--display); margin: 0; letter-spacing: .02em; overflow-wrap: anywhere; }
+.bill h1 span { color: var(--gold); display: block; font: italic 400 .38em/1.4 var(--display); letter-spacing: .08em; }
+.bill .sub { margin: 0; font-size: 1.05rem; color: var(--cream-soft); }
+.bill .sub b { color: var(--gold); font-weight: 600; }
+
+.sigil { display: block; flex: none; }
+h2.with-sigil { display: flex; align-items: center; gap: .8rem; }
+.sky { display: flex; justify-content: center; gap: clamp(1rem, 6vw, 3.5rem); margin: 1.6rem auto 0; }
+.sky figure { margin: 0; text-align: center; font: italic 400 1rem/1.2 var(--display); color: var(--gold); letter-spacing: .06em; }
+.sky figure .sigil { margin: 0 auto .4rem; }
+.intro { margin: 2rem auto 0; max-width: 40rem; font-size: 1.2rem; }
+.intro em { color: var(--violet); }
+
+h2 { font: 600 1.9rem/1.1 var(--display); margin: 3rem 0 .9rem; letter-spacing: .02em; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+h2::before { content: "✦"; color: var(--gold); font-size: .7em; }
+h2 small { font: italic 400 1rem/1 var(--type); color: var(--cream-soft); letter-spacing: 0; }
+h3 { font: 600 1.4rem/1.2 var(--display); margin: 2rem 0 .4rem; color: var(--gold); }
+p { margin: 0 0 .8rem; max-width: 40rem; }
+.small { font-size: .95rem; color: var(--cream-soft); }
+.pg { font-size: .85rem; color: var(--cream-soft); white-space: nowrap; }
+
+.scroll { overflow-x: auto; }
+table.compare { width: 100%; min-width: 46rem; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: .6rem .7rem; border-bottom: 1px solid var(--rule); }
+.compare thead th { font: 600 1.35rem/1 var(--display); border-bottom: 1px solid var(--gold); padding-bottom: .55rem; color: var(--gold); }
+.compare tbody th { font: 600 1rem/1.3 var(--type); width: 8.5rem; color: var(--cream-soft); }
+.compare td b { color: var(--violet); font-weight: 600; }
+.compare tr.money td { background: color-mix(in srgb, var(--violet) 9%, transparent); }
+.slots { font: 600 1.15rem/1.2 var(--display); letter-spacing: .1em; color: var(--gold); white-space: nowrap; }
+
+table.hp { border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; margin: .4rem 0 1rem; }
+.hp th, .hp td { padding: .3rem 1rem .3rem 0; border-bottom: 1px solid var(--rule); text-align: left; }
+.hp th { font-weight: 600; font-size: .95rem; color: var(--gold); }
+
+ul.moves { margin: .2rem 0 0; padding: 0 0 0 1.2rem; max-width: 40rem; list-style: "✧  "; }
+ul.moves li { margin-bottom: .45rem; }
+ul.moves li::marker { color: var(--gold); }
+
+.origins { display: grid; gap: .9rem; margin-top: .4rem; }
+.origin { border-left: 1px solid var(--gold); padding-left: .9rem; max-width: 42rem; position: relative; }
+.origin::before { content: ""; position: absolute; left: -4px; top: .55rem; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.origin p { margin: 0 0 .25rem; }
+.origin .name { font-weight: 600; color: var(--cream); }
+.origin .free { font-size: .95rem; color: var(--cream-soft); margin: .3rem 0 0; }
+ul.spells { list-style: none; margin: .1rem 0 .3rem; padding: 0; }
+.spells li { padding: .3rem 0; border-bottom: 1px dotted var(--rule); display: grid; grid-template-columns: 1fr auto; column-gap: .6rem; }
+.spells .t { font: italic 400 .9rem/1.5 var(--type); color: var(--gold); white-space: nowrap; }
+.sd { grid-column: 1 / -1; font-size: .98rem; line-height: 1.4; color: var(--cream-soft); padding-top: .05rem; }
+
+.lock { display: inline-block; width: .65em; height: .65em; margin-left: .2em; background: currentColor; opacity: .6;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+.signoff { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--gold); }
+.signoff p { font-size: 1.18rem; }
+.signoff em { color: var(--violet); }
+footer { margin-top: 2rem; font-size: .92rem; color: var(--cream-soft); max-width: 40rem; }
+@media (max-width: 40rem) {
+  body { font-size: 1.08rem; }
+  .sheet { padding-top: 1.4rem; }
+  .bill { padding: 1.1rem .8rem 1.1rem; }
+  .intro { margin-top: 1.4rem; font-size: 1.12rem; }
+  h2 { margin-top: 2.4rem; }
+  .scroll { overflow-x: visible; }
+  table.compare { min-width: 0; }
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto; }
+  .compare tr { border-bottom: 1px solid var(--gold); padding: .7rem 0 .55rem; }
+  .compare tr.money { background: color-mix(in srgb, var(--violet) 9%, transparent); padding-left: .6rem; padding-right: .6rem; }
+  .compare tr.money td { background: none; }
+  .compare tbody th { border: 0; padding: 0 0 .35rem; font-size: 1.05rem; color: var(--gold); }
+  .compare td { border: 0; padding: .2rem 0; display: grid; grid-template-columns: 6.6rem 1fr; gap: .5rem; align-items: baseline; }
+  .compare td::before { content: attr(data-label); font: italic 400 .95rem/1.3 var(--type); color: var(--cream-soft); }
+  .compare td br { display: none; }
+  .compare td .small::before { content: " "; }
+  ul.moves li { margin-bottom: .6rem; }
+}
+</style>
+<style id="spell-desc-ui">
+/* Spell descriptions: a tooltip on hover/focus with a fine pointer, a tap-to-open "+" on touch screens. */
+li.has-sd { position: relative; }
+.sd-toggle { display: none; }
+.spells li.has-sd { grid-template-columns: auto auto 1fr; }
+.spells li.has-sd > .t { grid-column: 3; justify-self: end; }
+.spells li.has-sd > .sd { grid-column: 1 / -1; }
+@media (hover: hover) and (pointer: fine) {
+  li.has-sd > .sd {
+    display: none !important; position: absolute; z-index: 30; left: 0; top: calc(100% - .15rem);
+    width: min(23rem, 85vw); padding: .55rem .75rem; border-radius: 3px;
+    background: var(--tip-bg, #fffdf6); color: var(--tip-ink, #222); border: 1px solid var(--tip-line, #999);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .22); font-size: .92rem; line-height: 1.42; pointer-events: none;
+  }
+  li.has-sd:hover > .sd, li.has-sd:focus-within > .sd { display: block !important; }
+}
+@media (hover: none), (pointer: coarse) {
+  .sd-toggle {
+    display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: -.2rem 0 -.2rem .4rem; padding: 0;
+    border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit;
+    font: 600 1rem/1 system-ui, sans-serif; opacity: .65; vertical-align: middle; cursor: pointer;
+  }
+  .sd-toggle[aria-expanded="true"] { opacity: 1; }
+  .sd-toggle { -webkit-tap-highlight-color: transparent; }
+  .sd-toggle:focus { outline: none; }
+  .sd-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  li.has-sd:not(.open) > .sd { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="bill">
+  <svg viewBox="0 0 320 70" aria-hidden="true">
+    <g stroke="#d8b25a" stroke-width=".8" fill="none" opacity=".7">
+      <path d="M14 48 L58 22 L104 40 L150 14 L196 36 L244 18 L300 46"/>
+      <path d="M104 40 L120 62 M196 36 L210 60"/>
+    </g>
+    <g fill="#ece4cf">
+      <circle cx="14" cy="48" r="2"/><circle cx="58" cy="22" r="2.6"/><circle cx="104" cy="40" r="2"/>
+      <circle cx="150" cy="14" r="3.4" fill="#d8b25a"/><circle cx="196" cy="36" r="2.2"/><circle cx="244" cy="18" r="2.6"/>
+      <circle cx="300" cy="46" r="2"/><circle cx="120" cy="62" r="1.5"/><circle cx="210" cy="60" r="1.5"/>
+    </g>
+  </svg>
+  <p class="top">Plate VI of the night sky, for those who work under it</p>
+  <h1><span>a star chart of</span>Four Rogues</h1>
+  <p class="sub">Arcane Trickster, Assassin, Soulknife and Thief, compared at <b>level 5</b> · 2024 Player's Handbook</p>
+  <div class="sky" aria-hidden="true">
+    <figure><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of a trickster's hat" style="width:4.2rem;height:4.2rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M70 10 L58 16 L50 34 L42 54 L36 70 M58 16 L60 38 L66 70"/><path d="M16 74 L36 70 L66 70 L86 74 L60 82 L36 82 Z"/></g><g fill="#ece4cf"><circle cx="70" cy="10" r="2"/><circle cx="58" cy="16" r="2.2"/><circle cx="50" cy="34" r="1.8"/><circle cx="42" cy="54" r="1.8"/><circle cx="36" cy="70" r="2"/><circle cx="60" cy="38" r="1.6"/><circle cx="66" cy="70" r="2"/><circle cx="16" cy="74" r="2.4"/><circle cx="86" cy="74" r="2.4"/><circle cx="60" cy="82" r="1.8"/><circle cx="36" cy="82" r="1.8"/></g><circle cx="52" cy="52" r="4.2" fill="#d8b25a"/><circle cx="52" cy="52" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg>The Hat</figure>
+    <figure><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of a dagger" style="width:4.2rem;height:4.2rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M50 6 L58 30 L55 62 L45 62 L42 30 Z"/><path d="M28 62 L45 62 L55 62 L72 62"/><path d="M50 62 L50 86"/></g><g fill="#ece4cf"><circle cx="58" cy="30" r="1.8"/><circle cx="42" cy="30" r="1.8"/><circle cx="55" cy="62" r="1.6"/><circle cx="45" cy="62" r="1.6"/><circle cx="28" cy="62" r="2.4"/><circle cx="72" cy="62" r="2.4"/><circle cx="50" cy="86" r="2.2"/><circle cx="50" cy="74" r="1.4"/></g><circle cx="50" cy="6" r="4.2" fill="#d8b25a"/><circle cx="50" cy="6" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg>The Dagger</figure>
+    <figure><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of an eye" style="width:4.2rem;height:4.2rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M8 50 L28 33 L50 26 L72 33 L92 50 L72 67 L50 74 L28 67 Z"/><path d="M50 39 L61 50 L50 61 L39 50 Z"/></g><g fill="#ece4cf"><circle cx="8" cy="50" r="2.4"/><circle cx="28" cy="33" r="1.8"/><circle cx="50" cy="26" r="2.2"/><circle cx="72" cy="33" r="1.8"/><circle cx="92" cy="50" r="2.4"/><circle cx="72" cy="67" r="1.8"/><circle cx="50" cy="74" r="2.2"/><circle cx="28" cy="67" r="1.8"/><circle cx="50" cy="39" r="1.4"/><circle cx="61" cy="50" r="1.4"/><circle cx="50" cy="61" r="1.4"/><circle cx="39" cy="50" r="1.4"/></g><circle cx="50" cy="50" r="4.2" fill="#d8b25a"/><circle cx="50" cy="50" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg>The Eye</figure>
+    <figure><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of a key" style="width:4.2rem;height:4.2rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M30 14 L44 22 L44 38 L30 46 L16 38 L16 22 Z"/><path d="M40 42 L84 86"/><path d="M68 70 L78 60 M76 78 L86 68"/></g><g fill="#ece4cf"><circle cx="44" cy="22" r="1.8"/><circle cx="44" cy="38" r="1.8"/><circle cx="30" cy="46" r="2"/><circle cx="16" cy="38" r="1.8"/><circle cx="16" cy="22" r="1.8"/><circle cx="40" cy="42" r="1.4"/><circle cx="84" cy="86" r="2.4"/><circle cx="68" cy="70" r="1.6"/><circle cx="78" cy="60" r="1.8"/><circle cx="76" cy="78" r="1.6"/><circle cx="86" cy="68" r="1.8"/><circle cx="56" cy="58" r="1.4"/></g><circle cx="30" cy="14" r="4.2" fill="#d8b25a"/><circle cx="30" cy="14" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg>The Key</figure>
+  </div>
+</header>
+
+<p class="intro">A moonless night is a rogue's best friend. <em>Four ways to work in the dark,</em> and every one of them still gets the same Sneak Attack. The table below is the whole comparison. After it comes what every rogue can do, what a goliath adds, and detail on each of the four.</p>
+
+<h2>Side by side</h2>
+<div class="scroll">
+<table class="compare">
+  <thead><tr><th scope="col"></th><th scope="col">Arcane Trickster</th><th scope="col">Assassin</th><th scope="col">Soulknife</th><th scope="col">Thief</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">The pitch</th><td data-label="Arcane Trickster"><span class="v">A burglar with a few wizard tricks</span></td><td data-label="Assassin"><span class="v">Strike first, strike hardest</span></td><td data-label="Soulknife"><span class="v">Blades made of thought, and a mind that talks</span></td><td data-label="Thief"><span class="v">The classic: climb anything, pocket anything</span></td></tr>
+    <tr class="money"><th scope="row">Headline trick</th><td data-label="Arcane Trickster"><span class="v">An invisible <b>Mage Hand</b> that picks pockets and locks from 30 feet</span></td><td data-label="Assassin"><span class="v"><b>Advantage on Initiative</b>, and on attacks against anyone who hasn't acted yet</span></td><td data-label="Soulknife"><span class="v"><b>Psychic Blades</b>: a weapon you can never be caught carrying</span></td><td data-label="Thief"><span class="v"><b>Fast Hands</b>: pick a lock, lift a purse or use an object as a bonus action</span></td></tr>
+    <tr><th scope="row">Round one</th><td data-label="Arcane Trickster"><span class="v">Nothing special</span></td><td data-label="Assassin"><span class="v"><b>+5 damage</b> on a Sneak Attack (your rogue level)</span></td><td data-label="Soulknife"><span class="v">Nothing special</span></td><td data-label="Thief"><span class="v">Nothing special</span></td></tr>
+    <tr class="money"><th scope="row">Something to track</th><td data-label="Arcane Trickster"><span class="v">3 level 1 spell slots, back on a long rest</span></td><td data-label="Assassin"><span class="v">Nothing</span></td><td data-label="Soulknife"><span class="v">6 Psionic Energy Dice (d8s). One back on a short rest, all on a long rest</span></td><td data-label="Thief"><span class="v">Nothing</span></td></tr>
+    <tr><th scope="row">Second stat</th><td data-label="Arcane Trickster"><span class="v">Intelligence, for spells</span></td><td data-label="Assassin"><span class="v">None</span></td><td data-label="Soulknife"><span class="v">None</span></td><td data-label="Thief"><span class="v">None</span></td></tr>
+    <tr><th scope="row">Out of a fight</th><td data-label="Arcane Trickster"><span class="v">4 wizard spells and 3 cantrips: charms, disguises, illusions</span></td><td data-label="Assassin"><span class="v">Disguise Kit and Poisoner's Kit, with proficiency</span></td><td data-label="Soulknife"><span class="v">Telepathy with up to 3 friends for hours; a die to rescue a failed skill check</span></td><td data-label="Thief"><span class="v">A <b>Climb Speed</b> equal to your Speed, and jumps that use Dexterity</span></td></tr>
+    <tr><th scope="row">On a goliath</th><td data-label="Arcane Trickster"><span class="v">A seven-foot wall of muscle doing card tricks</span></td><td data-label="Assassin"><span class="v">The Poison strike is ready to use: the kit it needs comes free</span></td><td data-label="Soulknife"><span class="v">A giant who is never unarmed, even in the bath</span></td><td data-label="Thief"><span class="v">Climbs at 35 feet a turn, 45 when you grow</span></td></tr>
+    <tr><th scope="row">The same for all four</th><td colspan="4" data-label="All four"><span class="v">Sneak Attack 3d6 · proficiency bonus +3 · 38 hit points with Con +2</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="small">From the Rogue class and its subclasses, PHB pp. 129–137.</p>
+
+<h2>What every rogue does <small>PHB pp. 129–131</small></h2>
+<p>Whichever of the four you pick, this is your kit at level 5. A rogue makes one attack a turn and makes it count.</p>
+<ul class="moves">
+  <li><b>Sneak Attack</b> (level 1, p. 129). Once a turn, add <b>3d6</b> to a hit with a Finesse or Ranged weapon. You need Advantage on the attack, or a friend standing within 5 feet of the target.</li>
+  <li><b>Expertise</b> (level 1, p. 129). Double your proficiency bonus in two skills. Stealth and Sleight of Hand are the usual picks.</li>
+  <li><b>Weapon Mastery</b> (level 1, p. 129). Pick two kinds of weapon and use their mastery. Daggers have Nick (the off-hand attack stops costing your bonus action); shortswords and shortbows have Vex (hit once and your next attack on that target has Advantage, which is a Sneak Attack waiting to happen).</li>
+  <li><b>Cunning Action</b> (level 2, p. 130). Dash, Disengage or Hide as a bonus action, every turn.</li>
+  <li><b>Steady Aim</b> (level 3, p. 130). Stand still this turn and spend your bonus action for Advantage on your next attack.</li>
+  <li><b>Cunning Strike</b> (level 5, pp. 130–131). Give up 1d6 of Sneak Attack to add an effect: <b>Trip</b> (Dexterity save or fall prone), <b>Poison</b> (Constitution save or Poisoned for a minute; you need a Poisoner's Kit on you), or <b>Withdraw</b> (move half your Speed without drawing attacks). The save DC is 8 + your Dexterity modifier + 3.</li>
+  <li><b>Uncanny Dodge</b> (level 5, p. 131). When an attacker you can see hits you, use your reaction to halve the damage.</li>
+</ul>
+<p class="small">Also: four skills from the rogue list, Thieves' Tools, light armor, Thieves' Cant, and proficiency in Dexterity and Intelligence saves.</p>
+
+<p>Hit points with a different Constitution, using the steady amount the book offers per level instead of rolling (PHB pp. 40, 42). All four subclasses are the same:</p>
+<div class="scroll">
+<table class="hp">
+  <thead><tr><th>Con</th><th>Any rogue</th></tr></thead>
+  <tbody>
+    <tr><td>+0</td><td>28</td></tr>
+    <tr><td>+1</td><td>33</td></tr>
+    <tr><td>+2</td><td>38</td></tr>
+    <tr><td>+3</td><td>43</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>The giant in you <small>PHB p. 192</small></h2>
+<p>A goliath is seven or eight feet tall, moves 35 feet a turn, and carries a gift from a giant ancestor. Subtle is going to take some work. These come with the species, on top of anything above.</p>
+<ul class="moves">
+  <li><b>Large Form</b> (character level 5). As a bonus action, grow to Large for 10 minutes: Advantage on Strength checks and +10 feet of Speed. Once per long rest, and you need the room.</li>
+  <li><b>Powerful Build.</b> Advantage on saves to end being Grappled, and you carry like a creature one size larger. Good news for whoever hauls the loot.</li>
+  <li><b>Sneak Attack doesn't mind muscle.</b> A Finesse weapon lets you attack with Strength or Dexterity, your choice. Your Cunning Strike save DC and your Stealth still run on Dexterity.</li>
+</ul>
+
+<h3>Giant Ancestry, pick one</h3>
+<p class="small">Three uses a day at level 5 (your proficiency bonus), back on a long rest.</p>
+<div class="origins">
+  <div class="origin"><p><span class="name">Cloud's Jaunt</span>. Bonus action: teleport up to 30 feet to a spot you can see. The getaway. It shares your bonus action with Cunning Action and Steady Aim.</p></div>
+  <div class="origin"><p><span class="name">Fire's Burn</span>. When you hit and deal damage, add 1d10 Fire. No action needed, so it stacks on a Sneak Attack.</p></div>
+  <div class="origin"><p><span class="name">Frost's Chill</span>. When you hit and deal damage, add 1d6 Cold and slow the target by 10 feet until your next turn starts.</p></div>
+  <div class="origin"><p><span class="name">Hill's Tumble</span>. When you hit a Large or smaller creature and deal damage, knock it prone. No save, and no Sneak Attack die spent, unlike Trip.</p></div>
+  <div class="origin"><p><span class="name">Stone's Endurance</span>. Reaction when you take damage: roll 1d12, add your Constitution modifier, and take that much less. It uses the same reaction as Uncanny Dodge, so it's one or the other each round.</p></div>
+  <div class="origin"><p><span class="name">Storm's Thunder</span>. Reaction when a creature within 60 feet damages you: deal it 1d8 Thunder. Also shares the reaction with Uncanny Dodge.</p></div>
+</div>
+
+<h2 class="with-sigil"><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of a trickster's hat" style="width:2.6rem;height:2.6rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M70 10 L58 16 L50 34 L42 54 L36 70 M58 16 L60 38 L66 70"/><path d="M16 74 L36 70 L66 70 L86 74 L60 82 L36 82 Z"/></g><g fill="#ece4cf"><circle cx="70" cy="10" r="2"/><circle cx="58" cy="16" r="2.2"/><circle cx="50" cy="34" r="1.8"/><circle cx="42" cy="54" r="1.8"/><circle cx="36" cy="70" r="2"/><circle cx="60" cy="38" r="1.6"/><circle cx="66" cy="70" r="2"/><circle cx="16" cy="74" r="2.4"/><circle cx="86" cy="74" r="2.4"/><circle cx="60" cy="82" r="1.8"/><circle cx="36" cy="82" r="1.8"/></g><circle cx="52" cy="52" r="4.2" fill="#d8b25a"/><circle cx="52" cy="52" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg><span>Arcane Trickster <small>PHB pp. 132–133</small></span></h2>
+<p>A rogue who learned just enough wizardry to be a problem. The spells are few and small, but they're the ones a burglar would pick. This is the only one of the four that wants a second stat, Intelligence.</p>
+<ul class="moves">
+  <li><b>Spellcasting</b> (level 3, pp. 132–133). Three cantrips, one of which is Mage Hand. At level 5 you have 4 level 1 wizard spells ready and 3 level 1 slots, which come back on a long rest. You can swap one spell each time you level up.</li>
+  <li><b>Mage Hand Legerdemain</b> (level 3, p. 133). Cast Mage Hand as a bonus action and make the hand invisible. Through it you can make Sleight of Hand checks, so the purse leaves the room and you never went near it.</li>
+</ul>
+<h3>Spells the book suggests</h3>
+<div class="origins">
+  <div class="origin"><p><span class="name">Cantrips</span> <span class="pg">p. 132</span></p>
+    <ul class="spells">
+    <li><a href="https://www.dndbeyond.com/spells/2619037-mind-sliver" target="_blank" rel="noopener">Mind Sliver<i class="lock" aria-label="needs the 2024 Player's Handbook on D&amp;D Beyond"></i></a><span class="t"></span><span class="sd">A creature within 60 feet makes an Intelligence save or takes 1d6 Psychic damage and subtracts 1d4 from its next saving throw before your next turn ends. Grows at levels 5, 11 and 17.</span></li>
+    <li><a href="https://www.dndbeyond.com/spells/2619039-minor-illusion" target="_blank" rel="noopener">Minor Illusion</a><span class="t"></span><span class="sd">Create a sound or an image of an object no bigger than a 5-foot cube for 1 minute. The image has no sound or light, and touching it shows it's fake.</span></li>
+  </ul></div>
+  <div class="origin"><p><span class="name">Level 1 spells</span> <span class="pg">p. 132</span>. Charm Person (make a friend for an hour), Disguise Self (look like someone else for an hour) and Fog Cloud (a 20-foot ball of fog nobody can see through). You pick a fourth.</p></div>
+</div>
+
+<h2 class="with-sigil"><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of a dagger" style="width:2.6rem;height:2.6rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M50 6 L58 30 L55 62 L45 62 L42 30 Z"/><path d="M28 62 L45 62 L55 62 L72 62"/><path d="M50 62 L50 86"/></g><g fill="#ece4cf"><circle cx="58" cy="30" r="1.8"/><circle cx="42" cy="30" r="1.8"/><circle cx="55" cy="62" r="1.6"/><circle cx="45" cy="62" r="1.6"/><circle cx="28" cy="62" r="2.4"/><circle cx="72" cy="62" r="2.4"/><circle cx="50" cy="86" r="2.2"/><circle cx="50" cy="74" r="1.4"/></g><circle cx="50" cy="6" r="4.2" fill="#d8b25a"/><circle cx="50" cy="6" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg><span>Assassin <small>PHB p. 134</small></span></h2>
+<p>Everything here is about the first few seconds of a fight. If you like going first and hitting something before it knows there's a fight, this is the one. Nothing to track.</p>
+<ul class="moves">
+  <li><b>Assassinate</b> (level 3). Advantage on Initiative rolls. In the first round, you have Advantage on attacks against any creature that hasn't taken a turn yet, and if your Sneak Attack lands that round it does extra damage equal to your rogue level: <b>+5</b>.</li>
+  <li><b>Assassin's Tools</b> (level 3). You get a Disguise Kit and a Poisoner's Kit and know how to use both. The Poisoner's Kit is what the Poison Cunning Strike needs.</li>
+</ul>
+<p class="small">A goliath in disguise is still seven feet tall. Plan your disguises around that.</p>
+
+<h2 class="with-sigil"><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of an eye" style="width:2.6rem;height:2.6rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M8 50 L28 33 L50 26 L72 33 L92 50 L72 67 L50 74 L28 67 Z"/><path d="M50 39 L61 50 L50 61 L39 50 Z"/></g><g fill="#ece4cf"><circle cx="8" cy="50" r="2.4"/><circle cx="28" cy="33" r="1.8"/><circle cx="50" cy="26" r="2.2"/><circle cx="72" cy="33" r="1.8"/><circle cx="92" cy="50" r="2.4"/><circle cx="72" cy="67" r="1.8"/><circle cx="50" cy="74" r="2.2"/><circle cx="28" cy="67" r="1.8"/><circle cx="50" cy="39" r="1.4"/><circle cx="61" cy="50" r="1.4"/><circle cx="50" cy="61" r="1.4"/><circle cx="39" cy="50" r="1.4"/></g><circle cx="50" cy="50" r="4.2" fill="#d8b25a"/><circle cx="50" cy="50" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg><span>Soulknife <small>PHB pp. 135–136</small></span></h2>
+<p>Your weapons are made of thought. They appear when you attack, vanish after, and leave no mark. You also get a pool of dice that patch up failed skill checks and link your friends' minds together.</p>
+<ul class="moves">
+  <li><b>Psionic Energy Dice</b> (level 3, p. 135). Six d8s at level 5. One comes back on a short rest, all of them on a long rest.</li>
+  <li><b>Psi-Bolstered Knack</b> (level 3, p. 135). Fail a check with a skill or tool you're proficient in, roll a die and add it. The die is only spent if that turns the failure into a success.</li>
+  <li><b>Psychic Whispers</b> (level 3, pp. 135–136). Pick up to 3 creatures you can see and roll a die: for that many hours you can all talk mind to mind within a mile. The first use each day is free.</li>
+  <li><b>Psychic Blades</b> (level 3, p. 136). When you attack, a blade appears in your free hand: 1d6 Psychic, Finesse, can be thrown 60 feet, and it has Vex built in. After attacking with one, you can attack with a second (1d4) as a bonus action if your other hand is free.</li>
+</ul>
+<p class="small">Nothing to smuggle past the guards, and nothing left in the wound.</p>
+
+<h2 class="with-sigil"><svg class="sigil" viewBox="0 0 100 100" role="img" aria-label="Constellation of a key" style="width:2.6rem;height:2.6rem"><g stroke="#d8b25a" stroke-width="1.1" fill="none" opacity=".75"><path d="M30 14 L44 22 L44 38 L30 46 L16 38 L16 22 Z"/><path d="M40 42 L84 86"/><path d="M68 70 L78 60 M76 78 L86 68"/></g><g fill="#ece4cf"><circle cx="44" cy="22" r="1.8"/><circle cx="44" cy="38" r="1.8"/><circle cx="30" cy="46" r="2"/><circle cx="16" cy="38" r="1.8"/><circle cx="16" cy="22" r="1.8"/><circle cx="40" cy="42" r="1.4"/><circle cx="84" cy="86" r="2.4"/><circle cx="68" cy="70" r="1.6"/><circle cx="78" cy="60" r="1.8"/><circle cx="76" cy="78" r="1.6"/><circle cx="86" cy="68" r="1.8"/><circle cx="56" cy="58" r="1.4"/></g><circle cx="30" cy="14" r="4.2" fill="#d8b25a"/><circle cx="30" cy="14" r="9" fill="none" stroke="#d8b25a" stroke-width=".6" opacity=".5"/></svg><span>Thief <small>PHB p. 137</small></span></h2>
+<p>The burglar, treasure hunter and second-story expert. No resources and no spells; you just do rogue things faster than anyone else, and from higher up.</p>
+<ul class="moves">
+  <li><b>Fast Hands</b> (level 3). As a bonus action, make a Sleight of Hand check to pick a lock, disarm a trap or pick a pocket; or take the Utilize action; or use a magic item that takes a Magic action.</li>
+  <li><b>Second-Story Work</b> (level 3). You gain a Climb Speed equal to your Speed, and your jump distance uses Dexterity in place of Strength.</li>
+</ul>
+<p class="small">On a goliath that Climb Speed is 35 feet, and 45 in Large Form. The giant goes up the wall as fast as everyone else crosses the courtyard.</p>
+
+<div class="signoff">
+  <p>Can't decide? If you want a few spells and an invisible third hand, Arcane Trickster. If you want to end fights in the first round, Assassin. If you want strange powers and never needing a weapon, Soulknife. If you want to climb the tower and walk off with the door, Thief. <em>And tell your DM everything.</em> The stars already know.</p>
+</div>
+
+<footer>
+  <p>Every rogue picks a subclass at level 3 and a feat at level 4. Rules are summed up from the 2024 Player's Handbook, and page numbers match the printed book. The two linked spells go to D&amp;D Beyond; hover one for a short description, or tap its + on a phone. A small lock means you need the 2024 Player's Handbook there to read it.</p>
+</footer>
+
+</div>
+<script id="spell-desc-js">
+document.querySelectorAll("li").forEach(function (item) {
+  var desc = item.querySelector(":scope > .sd");
+  var link = item.querySelector(":scope > a");
+  if (!desc || !link) return;
+  item.classList.add("has-sd");
+  var toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "sd-toggle";
+  toggle.textContent = "+";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-label", "What " + link.textContent.trim() + " does");
+  toggle.addEventListener("click", function () {
+    var open = item.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "−" : "+";
+  });
+  link.after(toggle);
+});
+</script>
+</body>
+</html>

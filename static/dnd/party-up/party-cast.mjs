@@ -19,7 +19,7 @@ const TILES = {
   cookbook: { href: '../agatha/', cls: 'cookbook', icon: '<img src="../img/agatha-small.jpg" alt="">', title: 'Her cookbook', sub: 'turn, numbers, spells' },
   field: { href: '../druid-1-to-5/', cls: 'field', icon: '<img src="../img/pobbly-wobbles-small.jpg" alt="">', title: 'Druid, <i>1 to 5</i>', sub: 'field notes' },
   shelf: { href: '../', cls: 'shelf', icon: SHELF_ICON, title: 'Character pages', sub: 'the whole shelf' },
-  chart: { href: '../arcane-trio/', cls: 'chart', icon: EYE_ICON, title: 'Three Spellcasters', sub: 'a star chart' },
+  chart: { href: '../four-rogues/', cls: 'chart', icon: EYE_ICON, title: 'Four Rogues', sub: 'a star chart' },
 };
 
 /** Portrait (or null for the d20 placeholder) and reference tiles per player. */
