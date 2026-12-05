@@ -25,7 +25,7 @@ const TILES = {
 /** Portrait (or null for the d20 placeholder) and reference tiles per player. */
 export const CAST = {
   robyn: { portrait: { src: '../img/agatha-small.jpg', alt: 'Agatha, riso collage portrait' }, tiles: [TILES.cookbook] },
-  alex: { portrait: null, tiles: [TILES.shelf, TILES.chart] },
+  alex: { portrait: { src: '../img/goliath-rogue-small.jpg', alt: 'A giant walking off with a city gate on his back, riso collage portrait' }, tiles: [TILES.shelf, TILES.chart] },
   aileen: { portrait: { src: '../img/pobbly-wobbles-small.jpg', alt: 'Pobbly Wobbles, riso collage portrait' }, tiles: [TILES.field] },
 };
 
