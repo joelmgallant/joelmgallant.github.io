@@ -18,3 +18,10 @@ test('keyBytes decodes a base64url VAPID key', () => {
   assert.deepEqual([...keyBytes('AQID_-8')], [1, 2, 3, 255, 239]);
   assert.equal(keyBytes('BAAA').length, 3);
 });
+
+test('DAILY_TIMES match the Lambda list and read as friendly labels', async () => {
+  const { DAILY_TIMES } = await import('../../../static/fire-and-mountain/today/push-core.mjs');
+  const { DAILY_TIMES: server } = await import('../exchange/src/daily.mjs');
+  assert.deepEqual(DAILY_TIMES.map(([value]) => value), server);
+  assert.deepEqual(DAILY_TIMES.map(([, label]) => label), ['7 am', '8 am', '9 am', 'noon', '6 pm', '8 pm']);
+});

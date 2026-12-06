@@ -91,6 +91,26 @@ main.today { max-width: 920px; padding: 0 16px 60px; }
 .together-body { padding: 14px 18px 18px; }
 .together blockquote { margin: 6px 0 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--gold); background: none; font-size: 1.28rem; }
 
+/* Haiku days (the 2026-12 pilot): quieter, centred poems that ink in line by line. */
+.haiku { font-family: var(--serif); font-style: italic; font-size: 1.42rem; line-height: 1.55; margin: 0; }
+.haiku .line { display: block; animation: ink-in 900ms ease-out both; animation-delay: calc(var(--line, 0) * 450ms + 150ms); }
+@keyframes ink-in { from { opacity: 0; transform: translateY(5px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+.sky-haiku { text-align: center; color: var(--ink); font-size: 1.55rem; margin: 22px auto 24px; max-width: 30ch; }
+.sky-haiku::after { content: ""; display: block; width: 64px; height: 1px; margin: 18px auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.haiku-card .banner { height: 84px; }
+.haiku-card .card-body { padding: 6px 22px 18px; }
+.haiku-card .haiku { margin: 12px 0 14px; color: var(--ink); }
+.mini-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mini-chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--sans); font-size: 0.74rem; }
+.mini-chip img, .mini-chip .orb { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex: none; }
+.mini-chip b { font-weight: 600; color: var(--ink-soft); }
+.gift { margin: 22px auto 0; max-width: 560px; padding: 18px 22px 20px; text-align: center; border-radius: 18px; border: 1px solid var(--gold);
+  background: radial-gradient(ellipse at 50% 0%, rgba(242, 196, 109, 0.22), transparent 70%), var(--veil); box-shadow: 0 0 28px rgba(242, 196, 109, 0.18); }
+.gift .label { margin-top: 0 !important; }
+.gift .haiku { color: #fff6dd; }
+.format-haiku .together blockquote { font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .haiku .line { animation: none; } }
+
 .today-footer { text-align: center; padding: 36px 0 0; display: grid; gap: 14px; }
 .today-footer a { color: var(--gold); font-family: var(--display); }
 .today-footer small { font-family: var(--sans); font-size: 0.76rem; color: var(--ink-soft); }

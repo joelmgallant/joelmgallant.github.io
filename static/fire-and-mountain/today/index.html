@@ -57,8 +57,14 @@
     </div>
 
     <p class="sky-story" id="sky-story"></p>
+    <p class="haiku sky-haiku" id="sky-haiku" hidden></p>
 
     <div class="cards" id="cards"></div>
+
+    <section class="gift" id="gift" hidden>
+      <p class="label" id="gift-label"></p>
+      <p class="haiku" id="gift-haiku"></p>
+    </section>
 
     <section class="together">
       <img id="mood-image" alt="" width="800" height="457">
@@ -92,6 +98,20 @@
       <div class="chips">
         <div class="chip"><img class="stone-image" alt="" width="64" height="64"><span><span class="chip-kind">Stone</span><b class="stone-name"></b><span class="stone-why"></span></span></div>
         <div class="chip"><span class="orb"></span><span><span class="chip-kind">Element</span><b class="element-name"></b><span class="element-why"></span></span></div>
+      </div>
+    </div>
+  </article>
+</template>
+
+<template id="haiku-card">
+  <article class="card haiku-card">
+    <div class="banner"><img class="emblem" alt="" width="800" height="343"></div>
+    <h2 class="who"></h2>
+    <div class="card-body">
+      <p class="haiku"></p>
+      <div class="mini-chips">
+        <span class="mini-chip"><img class="stone-image" alt="" width="64" height="64"><b class="stone-name"></b></span>
+        <span class="mini-chip"><span class="orb"></span><b class="element-name"></b></span>
       </div>
     </div>
   </article>

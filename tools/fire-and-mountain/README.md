@@ -8,6 +8,15 @@ Design: `docs/superpowers/specs/2026-11-09-fire-and-mountain-daily-reading-desig
 
 **2026-11-10 to 2027-11-09.** After 2027-11-09 the page shows "The cards are being reshuffled…". Start the renewal in early October 2027.
 
+## Haiku pilot (2026-12-10 to 2027-01-21)
+
+Spec: `docs/superpowers/specs/2026-12-05-fire-and-mountain-haiku-pilot-design.md`. Three haiku a day, a pick + guess Exchange, and one opt-in daily push carrying the haiku.
+
+- **`rhythm.json`** decides which dates use haiku (`haiku` ranges) and which weekdays keep the Bonus Round (`bonusRound` ranges; dates outside every range get it daily). Edit it, `node build.mjs`, commit and push, then `bash exchange/deploy.sh` (the Lambda's `games.json` and `daily.json` change too).
+- **Content:** `haiku/YYYY-MM.json`, written to `haiku-style-guide.md` (on top of `style-guide.md`) with `haiku-agent-prompt.md`; `node validate-haiku.mjs YYYY-MM` checks a month. Syllable counts are warnings (the counter thinks "toque" is 2 syllables and "Pisces" 1): check each one by ear. The source field `sky` (the sky haiku) is published as `skyHaiku`, because `sky` in a day file is the moon data.
+- **Keep it:** write more `haiku/` months and extend the `haiku` range. **Revert:** delete the range (or the files), rebuild, redeploy.
+- **Daily push:** EventBridge rule `fm-daily-push` (every 15 min) invokes the Lambda with `{"fmDaily":true}`; each subscribed person gets their haiku once a day, from their chosen time (🔔 menu; default 8 am Halifax) for three hours. Dry run: `aws --profile personal --region ca-central-1 lambda invoke --function-name fm-exchange --cli-binary-format raw-in-base64-out --payload '{"fmDaily":true,"dryRun":true}' /dev/stdout`. The old move-by-move nudges are gone.
+
 ## Layout
 
 | Path | What it is |
@@ -20,7 +29,9 @@ Design: `docs/superpowers/specs/2026-11-09-fire-and-mountain-daily-reading-desig
 | `agent-prompt.md` | Per-month subagent prompt template |
 | `validate-month.mjs` | Self-check one month file (subagents run this) |
 | `games/YYYY-MM.json`, `lib/game-content.mjs`, `validate-games.mjs`, `game-agent-prompt.md` | Bonus Round games: one per day on a fixed weekly rhythm; schema, schedule and repeat checks; per-month writer prompt |
-| `build.mjs` | Validates all months and games, merges sky data and each game's public half → one hashed file per day in `static/fire-and-mountain/today/days/` (the page fetches only today's); writes the games' secret half (Closest answers, Saturn's rules) to `exchange/games.json` for the Lambda |
+| `rhythm.json`, `lib/rhythm.mjs` | Haiku date ranges and Bonus Round weekdays |
+| `haiku/YYYY-MM.json`, `lib/haiku.mjs`, `validate-haiku.mjs`, `haiku-style-guide.md`, `haiku-agent-prompt.md` | Haiku-format days (override the long-form day), checks, writer brief |
+| `build.mjs` | Validates all months, haiku days and games, merges sky data and each game's public half → one hashed file per day in `static/fire-and-mountain/today/days/` (the page fetches only today's); writes the games' secret half (Closest answers, Saturn's rules) to `exchange/games.json` for the Lambda |
 | `review.mjs` | Writes `review.html` with every day, for proofreading |
 | `art.mjs`, `art/prompts.json`, `art/reference.jpg` | Illustration library via fal `nano-banana/edit` |
 | `check-links.mjs` | Every tarot URL answers 200 with no redirect; every image exists |

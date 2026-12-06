@@ -1,10 +1,10 @@
-// The 🔔 bell in the Exchange header: opt in or out of nudges when it's the other person's move.
+// The 🔔 bell in the Exchange header: opt in or out of the daily haiku push, and choose when it arrives.
 import { element } from './exchange-ui.mjs';
-import { bellState, keyBytes } from './push-core.mjs';
+import { DAILY_TIMES, bellState, keyBytes } from './push-core.mjs';
 
 const LABELS = {
-  on: ['🔔', 'Notifications are on. Tap to turn them off.'],
-  off: ['🔕', 'Tap to get a nudge when it is your move.'],
+  on: ['🔔', 'Your daily haiku is on. Tap to turn it off.'],
+  off: ['🔕', 'Tap to get your haiku as a notification, once a day.'],
   denied: ['🔕', 'Notifications are blocked for this site. Allow them in your phone settings, then tap again.'],
   install: ['🔕', 'On iPhone: Share → Add to Home Screen, then open the app from there to turn on notifications.'],
 };
@@ -24,16 +24,22 @@ async function currentSubscription() {
   return registration.pushManager.getSubscription();
 }
 
+const labelFor = (value) => DAILY_TIMES.find(([option]) => option === value)?.[1] ?? value;
+
 /** Returns the bell node. It keeps its own state, so the header can re-append it on every render. */
 export function createBell(api) {
   const button = element('button', { type: 'button', className: 'sound-toggle push-toggle' });
   const hint = element('p', { className: 'push-hint', hidden: true });
-  const bell = element('span', { className: 'push-bell' }, button, hint);
+  const time = element('select', { className: 'push-time', title: 'When your daily haiku arrives', ariaLabel: 'When your daily haiku arrives' },
+    ...DAILY_TIMES.map(([value, label]) => element('option', { value, textContent: `🕗 ${label}` })));
+  time.value = '08:00';
+  const bell = element('span', { className: 'push-bell' }, time, button, hint);
   let state = bellState(features(false));
   let busy = false;
 
   const paint = () => {
     bell.hidden = state === 'none';
+    time.hidden = state !== 'on';
     const [icon, title] = LABELS[state] ?? LABELS.off;
     button.textContent = icon;
     button.title = title;
@@ -49,12 +55,13 @@ export function createBell(api) {
       say(state === 'denied' ? LABELS.denied[1] : 'No problem. Tap the bell any time to turn nudges on.');
       return;
     }
-    const [{ publicKey }, registration] = await Promise.all([api.pushKey(), navigator.serviceWorker.ready]);
+    const [{ publicKey, dailyAt }, registration] = await Promise.all([api.pushKey(), navigator.serviceWorker.ready]);
     if (!publicKey) throw new Error('notifications are not set up yet');
     const subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) });
     await api.subscribe(subscription.toJSON());
     state = 'on';
-    say("You're on. We'll nudge you when it's your move. 🔔");
+    if (dailyAt) time.value = dailyAt;
+    say(`You're on. Your haiku arrives once a day around ${labelFor(time.value)}. Change the time here any time. 🔔`);
   }
 
   async function turnOff() {
@@ -66,6 +73,13 @@ export function createBell(api) {
     state = 'off';
     say('Notifications off.');
   }
+
+  time.addEventListener('change', async () => {
+    try {
+      await api.pushTime(time.value);
+      say(`Saved. Your haiku arrives around ${labelFor(time.value)}.`);
+    } catch (error) { say(`Couldn't save the time: ${error.message}`); }
+  });
 
   button.addEventListener('click', async () => {
     if (busy) return;
@@ -81,7 +95,11 @@ export function createBell(api) {
   currentSubscription().then(async (subscription) => {
     state = bellState(features(Boolean(subscription)));
     paint();
-    if (subscription && state === 'on') await api.subscribe(subscription.toJSON()).catch(() => undefined);
+    if (subscription && state === 'on') {
+      await api.subscribe(subscription.toJSON()).catch(() => undefined);
+      const { dailyAt } = await api.pushKey().catch(() => ({}));
+      if (dailyAt) time.value = dailyAt;
+    }
   }).catch(() => undefined);
 
   paint();

@@ -29,6 +29,7 @@ export function createApi(key, baseUrl = API_URL) {
     pushKey: () => call('GET', '/push'),
     subscribe: (subscription) => call('PUT', '/push', { subscription }),
     unsubscribe: (endpoint) => call('PUT', '/push/off', { endpoint }),
+    pushTime: (dailyAt) => call('PUT', '/push/time', { dailyAt }),
     /** Uploads a blob through a presigned POST and returns its storage key. round: 'game' for Bonus Round media. */
     async upload(date, kind, blob, contentType, round = null) {
       const form = await call('POST', `/upload?date=${date}&kind=${kind}${round ? `&round=${round}` : ''}`, { contentType });

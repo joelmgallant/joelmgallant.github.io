@@ -123,3 +123,25 @@
 .join-label { font-family: var(--sans); font-size: 0.95rem; color: var(--gold); margin: 0; }
 .exchange-guest .exchange-join { margin-top: 10px; }
 .exchange-guest .exchange-join summary { font-size: 0.8rem; color: var(--ink-soft); }
+
+/* Pick + guess (haiku days) */
+.pick-prompt { font-size: 1.2rem; color: var(--ink); }
+.pick-label { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold); margin: 14px 0 8px; }
+.pick-option-row, .guess-option-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pick-option, .guess-option {
+  font-family: var(--sans); font-weight: 600; font-size: 1rem; color: var(--ink); cursor: pointer; text-align: center;
+  padding: 14px 10px; border-radius: 14px; border: 2px solid rgba(242, 196, 109, 0.4); background: rgba(0, 0, 0, 0.4);
+  transition: transform 120ms ease, background 120ms ease;
+}
+.guess-option { font-size: 0.9rem; padding: 10px 8px; border-style: dashed; }
+.pick-option[aria-pressed="true"] { background: var(--gold); color: #1b0b26; border-color: var(--gold); transform: scale(1.03); box-shadow: 3px 3px 0 var(--magenta); }
+.guess-option[aria-pressed="true"] { background: var(--magenta); color: #fff6dd; border-color: var(--magenta); border-style: solid; }
+.pick-option:focus-visible, .guess-option:focus-visible { outline: 3px solid var(--sunset); outline-offset: 2px; }
+.note-toggle { margin-top: 14px; }
+.note-box { margin-top: 12px; }
+.answer-pick { font-family: var(--display); font-weight: 700; font-size: 1.3rem; color: #1b0b26; margin: 4px 0 2px; }
+.answer-guess { font-family: var(--sans); font-size: 0.85rem; color: #5a3d66; margin: 0 0 8px; }
+.guess-verdict { position: relative; text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: #fff6dd; margin: 14px 0 0; }
+.push-time { font-family: var(--sans); font-size: 0.8rem; color: var(--ink); background: rgba(0, 0, 0, 0.45); border: 2px solid var(--veil-edge); border-radius: 999px; padding: 6px 8px; }
+.push-time[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .pick-option, .guess-option { transition: none; } .pick-option[aria-pressed="true"] { transform: none; } }

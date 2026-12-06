@@ -104,3 +104,18 @@ export function scaledSize(width, height, maxSide) {
   const scale = Math.min(1, maxSide / Math.max(width, height));
   return { width: Math.round(width * scale), height: Math.round(height * scale) };
 }
+
+/** True for a haiku-day answer (a pick and a guess). */
+export const isPickAnswer = (answer) => Number.isInteger(answer?.pick) && Number.isInteger(answer?.guess);
+
+/** One line on who guessed whose pick, from `person`'s side; null unless both answers are picks. */
+export function guessVerdict(person, mine, theirs) {
+  if (!isPickAnswer(mine) || !isPickAnswer(theirs)) return null;
+  const other = otherName(person);
+  const iRead = mine.guess === theirs.pick;
+  const theyRead = theirs.guess === mine.pick;
+  if (iRead && theyRead) return "You read each other's minds. 🎯🎯";
+  if (iRead) return `You read ${other} like a book. 🎯`;
+  if (theyRead) return `${other} read you like a book. 🎯`;
+  return 'Nobody guessed right. Two mysteries, one Exchange. 🌫️';
+}

@@ -1,0 +1,994 @@
+[
+  {
+    "format": "haiku",
+    "date": "2026-12-10",
+    "title": "The Day of the Empty Jar",
+    "sky": [
+      "new moon in her sign",
+      "Capricorn sweeps the sky clean",
+      "one blank page, one pen"
+    ],
+    "joel": {
+      "haiku": [
+        "first frost on the pane",
+        "the Tiger draws a small door",
+        "with one careful claw"
+      ],
+      "emblem": "cabin",
+      "stone": "onyx",
+      "element": "fire"
+    },
+    "nancy": {
+      "haiku": [
+        "the ruby pinky",
+        "taps twice on an empty jar",
+        "start filling it, slow"
+      ],
+      "emblem": "shore",
+      "stone": "ruby",
+      "element": "earth"
+    },
+    "together": {
+      "mood": "spark",
+      "text": "Start one tiny new thing today, and tell each other only its first word."
+    },
+    "pick": {
+      "prompt": "My tiny new thing is mostly…",
+      "options": [
+        "a list",
+        "a doodle",
+        "a plan with snacks",
+        "a small rebellion"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-11",
+    "title": "The Day of the Backwards Toque",
+    "sky": [
+      "a sliver, a wink",
+      "Saturn lends the moon a scarf",
+      "still Capricorn's guest"
+    ],
+    "joel": {
+      "haiku": [
+        "salt crust on your boots",
+        "a coworker hands you praise",
+        "just say thanks. that's all."
+      ],
+      "emblem": "fire-tiger",
+      "stone": "diamond",
+      "element": "wind"
+    },
+    "nancy": {
+      "haiku": [
+        "the Wood Rat clocks it",
+        "a stranger's toque on backwards",
+        "the answer is yes"
+      ],
+      "emblem": "wood-rat",
+      "stone": "pearl",
+      "element": "water"
+    },
+    "together": {
+      "mood": "mischief",
+      "text": "Each wear one thing backwards or inside out today, and see who notices first."
+    },
+    "pick": {
+      "prompt": "The thing I'll wear wrong today is…",
+      "options": [
+        "my toque",
+        "my socks",
+        "a sweater",
+        "my whole attitude"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-12",
+    "title": "The Day of the Kindling",
+    "sky": [
+      "last night in her sign",
+      "the moon packs a tiny bag",
+      "and forgets its keys"
+    ],
+    "joel": {
+      "haiku": [
+        "split kindling at dusk",
+        "the [[Knight of Wands]] lights just one",
+        "the stove sighs, relieved"
+      ],
+      "emblem": "cabin",
+      "stone": "ruby",
+      "element": "earth"
+    },
+    "nancy": {
+      "haiku": [
+        "wind off the harbour",
+        "your hands tell the story first",
+        "words jog to catch up"
+      ],
+      "emblem": "shore",
+      "stone": "diamonds-stacked",
+      "element": "wind"
+    },
+    "together": {
+      "mood": "rest",
+      "text": "Saturday rule: one long nap or one long walk, then report back in three words."
+    },
+    "pick": {
+      "prompt": "My Saturday ended up as…",
+      "options": [
+        "a nap",
+        "a walk",
+        "a nap that walked",
+        "a glorious mess"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-13",
+    "title": "The Day of the Same Wish",
+    "sky": [
+      "Geminids tonight",
+      "the Aquarius moon pours",
+      "a bucket of stars"
+    ],
+    "joel": {
+      "haiku": [
+        "cold porch, wool mittens",
+        "a long streak at nine-fourteen",
+        "make the wish out loud"
+      ],
+      "emblem": "fire-tiger",
+      "stone": "pearl",
+      "element": "heart"
+    },
+    "nancy": {
+      "haiku": [
+        "on the shore, chin up",
+        "you see it at nine-fourteen",
+        "don't even scream. wish."
+      ],
+      "emblem": "shore",
+      "stone": "onyx",
+      "element": "wind"
+    },
+    "together": {
+      "mood": "wonder",
+      "text": "Look up at the same minute tonight. Whisper one wish each. Compare only its colour."
+    },
+    "pick": {
+      "prompt": "My meteor wish was the colour of…",
+      "options": [
+        "ruby red",
+        "onyx black",
+        "sea-glass green",
+        "embarrassing gold"
+      ]
+    },
+    "des": true
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-14",
+    "title": "The Day of the Grumpy Plow",
+    "sky": [
+      "the water-bearer",
+      "sweeps last night's sparks into piles",
+      "keeps one for a ring"
+    ],
+    "joel": {
+      "haiku": [
+        "the snow plow at five",
+        "wakes the cabin with a groan",
+        "groan back. it's a tie."
+      ],
+      "emblem": "cabin",
+      "stone": "onyx",
+      "element": "water"
+    },
+    "nancy": {
+      "haiku": [
+        "Monday, cold coffee",
+        "the Wood Rat spots the typo",
+        "that nobody saw"
+      ],
+      "emblem": "wood-rat",
+      "stone": "diamond",
+      "element": "fire"
+    },
+    "together": {
+      "mood": "focus",
+      "text": "Each finish one small leftover thing from last week, then text a single checkmark."
+    },
+    "pick": {
+      "prompt": "The leftover thing I finished was…",
+      "options": [
+        "an email",
+        "a messy drawer",
+        "a promise",
+        "the last cookie"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-15",
+    "title": "The Day of the Sea Smoke",
+    "sky": [
+      "half moon in Pisces",
+      "dreaming of a warmer sea",
+      "wakes in a snowbank"
+    ],
+    "joel": {
+      "haiku": [
+        "sea smoke at sunrise",
+        "you start ten things before lunch",
+        "finish the tenth one"
+      ],
+      "emblem": "fire-tiger",
+      "stone": "diamonds-stacked",
+      "element": "earth"
+    },
+    "nancy": {
+      "haiku": [
+        "the [[Six of Swords]] rows",
+        "through the fog, slow and steady",
+        "Joel has the far oar"
+      ],
+      "emblem": "shore",
+      "stone": "ruby",
+      "element": "water"
+    },
+    "together": {
+      "mood": "crossing",
+      "text": "Send each other one photo of fog, steam or frost before dark."
+    },
+    "pick": {
+      "prompt": "If today were weather, it would be…",
+      "options": [
+        "sea smoke",
+        "a squall",
+        "freezing drizzle",
+        "suspiciously sunny"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-16",
+    "title": "The Day of the Shrieking Kettle",
+    "sky": [
+      "Pisces moon, half full",
+      "of daydreams and half of tea",
+      "the cup tilts, just so"
+    ],
+    "joel": {
+      "haiku": [
+        "the kettle shrieks first",
+        "your mug gets filled. allow it.",
+        "receiving is warm"
+      ],
+      "emblem": "cabin",
+      "stone": "pearl",
+      "element": "fire"
+    },
+    "nancy": {
+      "haiku": [
+        "your hands draw a map",
+        "mid-sentence, of a whole town",
+        "someone moves in there"
+      ],
+      "emblem": "wood-rat",
+      "stone": "pearl",
+      "element": "heart"
+    },
+    "together": {
+      "mood": "spark",
+      "text": "Tell each other one story tonight using only your hands, then guess the plot."
+    },
+    "pick": {
+      "prompt": "My hands-only story was about…",
+      "options": [
+        "a moose",
+        "a heist",
+        "a lighthouse",
+        "my inbox"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-17",
+    "title": "The Day the Ram Moon Knocks",
+    "sky": [
+      "the moon, in ram horns",
+      "kicks open the cabin door",
+      "it is Joel's turn now"
+    ],
+    "joel": {
+      "haiku": [
+        "the Tiger, restless",
+        "has eleven open tabs",
+        "close ten. pet the one."
+      ],
+      "emblem": "fire-tiger",
+      "stone": "diamond",
+      "element": "wind"
+    },
+    "nancy": {
+      "haiku": [
+        "his moon, her calm shore",
+        "the Mountain lets the ram climb",
+        "then hands him a map"
+      ],
+      "emblem": "shore",
+      "stone": "onyx",
+      "element": "earth"
+    },
+    "together": {
+      "mood": "courage",
+      "text": "Joel picks tonight's plan; Nancy gets one veto, used wisely or wildly."
+    },
+    "pick": {
+      "prompt": "If I had one veto today, I'd veto…",
+      "options": [
+        "Mondays",
+        "slush",
+        "early alarms",
+        "matching socks"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-18",
+    "title": "The Day of the Rude Jays",
+    "sky": [
+      "the ram moon, half lit",
+      "headbutts a cloud just for fun",
+      "the cloud says sorry"
+    ],
+    "joel": {
+      "haiku": [
+        "woodsmoke, red toque on",
+        "Life Path three talks to the jays",
+        "they answer, rudely"
+      ],
+      "emblem": "cabin",
+      "stone": "ruby",
+      "element": "heart"
+    },
+    "nancy": {
+      "haiku": [
+        "Friday, four o'clock",
+        "the Wood Rat leaves work on time",
+        "and no one stops her"
+      ],
+      "emblem": "wood-rat",
+      "stone": "diamond",
+      "element": "wind"
+    },
+    "together": {
+      "mood": "mischief",
+      "text": "Leave work, chores or screens exactly on time today, and gloat about it a little."
+    },
+    "pick": {
+      "prompt": "The first thing I did with my free hour…",
+      "options": [
+        "lay on the floor",
+        "went for a walk",
+        "called someone",
+        "nothing, gloriously"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-19",
+    "title": "The Day of the Snow Angel",
+    "sky": [
+      "fat moon, still the ram",
+      "gallops on the frozen bay",
+      "hooves ring like sleigh bells"
+    ],
+    "joel": {
+      "haiku": [
+        "first real snow, a foot",
+        "the Tiger makes snow angels",
+        "with extra stripes on"
+      ],
+      "emblem": "fire-tiger",
+      "stone": "diamonds-stacked",
+      "element": "fire"
+    },
+    "nancy": {
+      "haiku": [
+        "snow on the shore rocks",
+        "your ruby pinky points out",
+        "a heart-shaped footprint"
+      ],
+      "emblem": "shore",
+      "stone": "ruby",
+      "element": "heart"
+    },
+    "together": {
+      "mood": "wonder",
+      "text": "Stomp, shovel or draw one heart in the snow and send proof."
+    },
+    "pick": {
+      "prompt": "My snow heart came out looking like…",
+      "options": [
+        "a heart",
+        "a potato",
+        "a moose print",
+        "modern art"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-20",
+    "title": "The Day of the Quilt Fort",
+    "sky": [
+      "Taurus moon, near full",
+      "refuses to leave the couch",
+      "honestly, same, moon"
+    ],
+    "joel": {
+      "haiku": [
+        "the storm windows hum",
+        "the cabin builds a quilt fort",
+        "you just hold the light"
+      ],
+      "emblem": "cabin",
+      "stone": "diamond",
+      "element": "earth"
+    },
+    "nancy": {
+      "haiku": [
+        "the Wood Rat wraps gifts",
+        "with ribbon and a riddle",
+        "nobody will guess"
+      ],
+      "emblem": "wood-rat",
+      "stone": "diamonds-stacked",
+      "element": "earth"
+    },
+    "together": {
+      "mood": "rest",
+      "text": "One slow Sunday thing each: blanket mandatory, ambition entirely optional."
+    },
+    "pick": {
+      "prompt": "The ideal blanket fort has…",
+      "options": [
+        "fairy lights",
+        "a moat",
+        "a snack shelf",
+        "a guest list of one"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-21",
+    "title": "The Day of the Longest Night",
+    "sky": [
+      "longest night, bright moon",
+      "Taurus guards the turning gate",
+      "the light swings back now"
+    ],
+    "joel": {
+      "haiku": [
+        "the onyx moves wrists",
+        "left to right, at the dark's peak",
+        "all strength, sent to her"
+      ],
+      "emblem": "fire-tiger",
+      "stone": "onyx",
+      "element": "wind"
+    },
+    "nancy": {
+      "haiku": [
+        "the long dark settles",
+        "one candle on the cold sill",
+        "and the dark blinks first"
+      ],
+      "emblem": "shore",
+      "stone": "pearl",
+      "element": "fire"
+    },
+    "together": {
+      "mood": "patience",
+      "text": "Turn off every light at nine tonight, then switch one back on together, by text."
+    },
+    "pick": {
+      "prompt": "On the longest night I'm bringing…",
+      "options": [
+        "a candle",
+        "a blanket",
+        "a story",
+        "an alarming amount of tea"
+      ]
+    },
+    "gift": {
+      "to": "nancy",
+      "haiku": [
+        "Light Returning, you",
+        "the whole year turns to your door",
+        "a minute a day"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-22",
+    "title": "Nancy's Full Moon Birthday",
+    "sky": [
+      "full moon on your day",
+      "Gemini doubles the light",
+      "one for you, one spare"
+    ],
+    "joel": {
+      "haiku": [
+        "onyx by ruby",
+        "on the sill, under her moon",
+        "both stones hum, charging"
+      ],
+      "emblem": "fire-tiger",
+      "stone": "onyx",
+      "element": "heart"
+    },
+    "nancy": {
+      "haiku": [
+        "a master number",
+        "your hands tell the cake a tale",
+        "the flames lean in close"
+      ],
+      "emblem": "wood-rat",
+      "stone": "ruby",
+      "element": "heart"
+    },
+    "together": {
+      "mood": "celebration",
+      "text": "A full moon on Nancy's birthday? Don't even scream. Set ruby and onyx side by side tonight."
+    },
+    "pick": {
+      "prompt": "This year, Nancy deserves way more…",
+      "options": [
+        "naps",
+        "applause",
+        "adventures",
+        "standing ovations"
+      ]
+    },
+    "gift": {
+      "to": "nancy",
+      "haiku": [
+        "born as the light turned",
+        "tonight the moon dressed up too",
+        "happy birthday, you"
+      ]
+    },
+    "des": true
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-23",
+    "title": "The Day of the Sticky Tape",
+    "sky": [
+      "the moon, round and bold",
+      "Gemini talks to itself",
+      "and wins both debates"
+    ],
+    "joel": {
+      "haiku": [
+        "tape stuck to your sleeve",
+        "you wrap gifts badly, with love",
+        "the gifts forgive you"
+      ],
+      "emblem": "cabin",
+      "stone": "pearl",
+      "element": "water"
+    },
+    "nancy": {
+      "haiku": [
+        "birthday afterglow",
+        "you keep finding cards in coats",
+        "and one in the fridge"
+      ],
+      "emblem": "shore",
+      "stone": "diamond",
+      "element": "wind"
+    },
+    "together": {
+      "mood": "feast",
+      "text": "Trade your favourite moment from yesterday, then one small thing you're saving for later."
+    },
+    "pick": {
+      "prompt": "The best part of yesterday was…",
+      "options": [
+        "the moon",
+        "the cake",
+        "the messages",
+        "a dramatic entrance"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-24",
+    "title": "The Night of Small Lights",
+    "sky": [
+      "Cancer moon, full, home",
+      "leaves the porch light on for all",
+      "even the late fox"
+    ],
+    "joel": {
+      "haiku": [
+        "the Tiger, wrapped up",
+        "tries to guess his gift by shake",
+        "it rattles. patience."
+      ],
+      "emblem": "fire-tiger",
+      "stone": "diamonds-stacked",
+      "element": "fire"
+    },
+    "nancy": {
+      "haiku": [
+        "the Wood Rat hides one",
+        "last small gift behind the clock",
+        "for the dawn to find"
+      ],
+      "emblem": "wood-rat",
+      "stone": "onyx",
+      "element": "earth"
+    },
+    "together": {
+      "mood": "homecoming",
+      "text": "Set one small light in a window tonight, so the other can picture it from far away."
+    },
+    "pick": {
+      "prompt": "My window light tonight is…",
+      "options": [
+        "a candle",
+        "fairy lights",
+        "the stove glow",
+        "the fridge light"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-25",
+    "title": "The Day of the Chimney Smoke",
+    "sky": [
+      "the moon, slightly stuffed",
+      "Cancer naps in the snowdrift",
+      "its paper crown slipped"
+    ],
+    "joel": {
+      "haiku": [
+        "chimney smoke at dawn",
+        "someone hands you the first gift",
+        "don't pass it. open."
+      ],
+      "emblem": "cabin",
+      "stone": "ruby",
+      "element": "heart"
+    },
+    "nancy": {
+      "haiku": [
+        "snow on the salt shore",
+        "your hands describe the present",
+        "before it's unwrapped"
+      ],
+      "emblem": "shore",
+      "stone": "pearl",
+      "element": "water"
+    },
+    "together": {
+      "mood": "celebration",
+      "text": "Merry everything: send one photo of something small and glowing before supper."
+    },
+    "pick": {
+      "prompt": "The best small gift is…",
+      "options": [
+        "warm socks",
+        "a handwritten note",
+        "a good rock",
+        "a nap with no alarm"
+      ]
+    },
+    "gift": {
+      "to": "both",
+      "haiku": [
+        "two lights, far apart",
+        "one cabin and one shore, lit",
+        "the same snow on both"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-26",
+    "title": "The Day of the Big Box",
+    "sky": [
+      "Leo moon, still bright",
+      "lounges on the wrapping heap",
+      "a lion, a cat"
+    ],
+    "joel": {
+      "haiku": [
+        "boxes everywhere",
+        "the Tiger picks the big one",
+        "and will not come out"
+      ],
+      "emblem": "fire-tiger",
+      "stone": "diamond",
+      "element": "wind"
+    },
+    "nancy": {
+      "haiku": [
+        "ribbon on the floor",
+        "the Wood Rat builds a small nest",
+        "and reads in it, smug"
+      ],
+      "emblem": "wood-rat",
+      "stone": "diamonds-stacked",
+      "element": "fire"
+    },
+    "together": {
+      "mood": "rest",
+      "text": "Do one lazy thing on purpose today and describe it like a sports highlight."
+    },
+    "pick": {
+      "prompt": "My lazy highlight of the day was…",
+      "options": [
+        "a nap",
+        "a puzzle",
+        "a book",
+        "staring at snow"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-27",
+    "title": "The Day of the Ice Fog",
+    "sky": [
+      "Leo moon, hair done",
+      "poses for the frozen pond",
+      "the pond is not moved"
+    ],
+    "joel": {
+      "haiku": [
+        "skates by the back door",
+        "the [[Knight of Wands]] wants a race",
+        "glide instead. just glide."
+      ],
+      "emblem": "cabin",
+      "stone": "onyx",
+      "element": "earth"
+    },
+    "nancy": {
+      "haiku": [
+        "ice fog on the cove",
+        "you hear a story in it",
+        "and tell it better"
+      ],
+      "emblem": "shore",
+      "stone": "ruby",
+      "element": "earth"
+    },
+    "together": {
+      "mood": "mischief",
+      "text": "Each invent a ridiculous name for this week between the holidays, then vote."
+    },
+    "pick": {
+      "prompt": "This in-between week should be called…",
+      "options": [
+        "Blursday Month",
+        "the Soft Days",
+        "Pajama Season",
+        "the Fog Era"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-28",
+    "title": "The Day of the Junk Bin",
+    "sky": [
+      "Virgo moon, smaller",
+      "alphabetizes the stars",
+      "they move anyway"
+    ],
+    "joel": {
+      "haiku": [
+        "the junk bin, bursting",
+        "the Tiger sorts one corner",
+        "and calls it a win"
+      ],
+      "emblem": "fire-tiger",
+      "stone": "pearl",
+      "element": "fire"
+    },
+    "nancy": {
+      "haiku": [
+        "the Wood Rat, sharp-eyed",
+        "finds the thing everyone lost",
+        "in plain sight, of course"
+      ],
+      "emblem": "wood-rat",
+      "stone": "diamond",
+      "element": "water"
+    },
+    "together": {
+      "mood": "focus",
+      "text": "Tidy one tiny space, then send a before-and-after photo for judging."
+    },
+    "pick": {
+      "prompt": "The space I tidied was…",
+      "options": [
+        "a shelf",
+        "a bag",
+        "my desktop",
+        "one corner, emotionally"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-29",
+    "title": "The Day of the Twin Mittens",
+    "sky": [
+      "half moon, Virgo-neat",
+      "folds the dark in tidy squares",
+      "and stacks them by size"
+    ],
+    "joel": {
+      "haiku": [
+        "a red mitten waits",
+        "on a fence post near the road",
+        "its twin is with her"
+      ],
+      "emblem": "cabin",
+      "stone": "diamonds-stacked",
+      "element": "water"
+    },
+    "nancy": {
+      "haiku": [
+        "a red mitten too",
+        "on the shore fence, same left hand",
+        "it waves. you wave back."
+      ],
+      "emblem": "shore",
+      "stone": "onyx",
+      "element": "wind"
+    },
+    "together": {
+      "mood": "wonder",
+      "text": "Two red mittens, two fence posts, same day? DES. Photograph any lone mitten you see."
+    },
+    "pick": {
+      "prompt": "A lone mitten is most likely…",
+      "options": [
+        "waiting for its twin",
+        "on an adventure",
+        "in witness protection",
+        "fine, honestly"
+      ]
+    },
+    "des": true
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-30",
+    "title": "The Day the Scales Tip",
+    "sky": [
+      "Libra holds the moon",
+      "half dark, half light, both polite",
+      "the scales barely tip"
+    ],
+    "joel": {
+      "haiku": [
+        "the Tiger gives, gives",
+        "the [[Six of Pentacles]] tips",
+        "your way. sit. receive."
+      ],
+      "emblem": "fire-tiger",
+      "stone": "ruby",
+      "element": "wind"
+    },
+    "nancy": {
+      "haiku": [
+        "the year's last errands",
+        "the Wood Rat plans the best route",
+        "with one scenic stop"
+      ],
+      "emblem": "wood-rat",
+      "stone": "pearl",
+      "element": "heart"
+    },
+    "together": {
+      "mood": "release",
+      "text": "Each name one thing to keep from this year and one to leave on the curb."
+    },
+    "pick": {
+      "prompt": "One thing I'm leaving behind in this year…",
+      "options": [
+        "doomscrolling",
+        "cold coffee",
+        "my old excuses",
+        "that one sock"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-31",
+    "title": "The Night of the Last Log",
+    "sky": [
+      "a half moon, waning",
+      "Libra weighs the old year out",
+      "it comes out just right"
+    ],
+    "joel": {
+      "haiku": [
+        "last log in the stove",
+        "the cabin hums a slow tune",
+        "stay up, or don't. both."
+      ],
+      "emblem": "cabin",
+      "stone": "onyx",
+      "element": "fire"
+    },
+    "nancy": {
+      "haiku": [
+        "the boat nears the shore",
+        "one more pull and you're across",
+        "Joel rows the last one"
+      ],
+      "emblem": "shore",
+      "stone": "diamonds-stacked",
+      "element": "fire"
+    },
+    "together": {
+      "mood": "celebration",
+      "text": "At midnight, or whenever sleep wins, send each other one word for next year."
+    },
+    "pick": {
+      "prompt": "My word for next year is…",
+      "options": [
+        "bold",
+        "cozy",
+        "onward",
+        "snacks"
+      ]
+    },
+    "des": false
+  }
+]

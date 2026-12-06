@@ -103,3 +103,21 @@ test('scaledSize fits the long side within the limit and never upscales', () => 
   assert.deepEqual(scaledSize(3024, 4032, 1600), { width: 1200, height: 1600 });
   assert.deepEqual(scaledSize(800, 600, 1600), { width: 800, height: 600 });
 });
+
+test('guessVerdict: who read whose mind, from the reader\'s side', async () => {
+  const { guessVerdict } = await import('../../../static/fire-and-mountain/today/exchange-core.mjs');
+  const joel = { pick: 1, guess: 2 };
+  assert.match(guessVerdict('joel', joel, { pick: 2, guess: 1 }), /each other's minds/);
+  assert.match(guessVerdict('joel', joel, { pick: 2, guess: 0 }), /^You read Nancy/);
+  assert.match(guessVerdict('joel', joel, { pick: 3, guess: 1 }), /^Nancy read you/);
+  assert.match(guessVerdict('nancy', { pick: 0, guess: 0 }, { pick: 1, guess: 1 }), /Nobody guessed/);
+  assert.equal(guessVerdict('joel', joel, { text: 'no pick' }), null);
+  assert.equal(guessVerdict('joel', joel, null), null);
+});
+
+test('isPickAnswer tells pick answers from text answers', async () => {
+  const { isPickAnswer } = await import('../../../static/fire-and-mountain/today/exchange-core.mjs');
+  assert.equal(isPickAnswer({ pick: 0, guess: 3 }), true);
+  assert.equal(isPickAnswer({ text: 'hi' }), false);
+  assert.equal(isPickAnswer(null), false);
+});

@@ -1,7 +1,7 @@
 // Keeps installed copies current: checks for a new service worker whenever the app comes to the
 // foreground, and reloads once a new version takes over, but never while an answer is being written.
 const hasDraft = () => [...document.querySelectorAll('.composer textarea, .composer input:not([type=file]), .guess-form input')]
-  .some((field) => field.value.trim()) || Boolean(document.querySelector('.recording'));
+  .some((field) => field.value.trim()) || Boolean(document.querySelector('.recording, .picker [aria-pressed="true"]'));
 
 export function watchForUpdates() {
   const hadController = Boolean(navigator.serviceWorker.controller);
