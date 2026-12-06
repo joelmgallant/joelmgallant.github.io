@@ -1,0 +1,9 @@
+{
+  "_about": "Which dates use the haiku format and which weekdays show the Bonus Round. Ranges are inclusive. Dates no rule covers: long-form reading, Bonus Round every day. Edit, then node build.mjs and redeploy the Lambda (exchange/deploy.sh).",
+  "haiku": [
+    { "from": "2026-12-10", "to": "2027-01-21" }
+  ],
+  "bonusRound": [
+    { "from": "2026-12-10", "to": "2027-01-21", "days": ["sat", "sun"] }
+  ]
+}

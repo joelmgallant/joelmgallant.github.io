@@ -9,6 +9,7 @@
     "check-links": "node check-links.mjs"
   },
   "dependencies": {
-    "astronomy-engine": "2.1.19"
+    "astronomy-engine": "2.1.19",
+    "syllable": "5.0.1"
   }
 }
