@@ -28,19 +28,39 @@ function gameBlock(game) {
   return `<div class="game"><b>🎲 ${type}</b> — <i>${escape(intro)}</i><br>${details}${hidden}</div>`;
 }
 
-const days = months.flatMap((month) => {
-  const path = here(`./months/${month}.json`);
+const readMonths = (folder) => months.flatMap((month) => {
+  const path = here(`./${folder}/${month}.json`);
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : [];
-}).sort((first, second) => first.date.localeCompare(second.date)).map((entry) => ({ ...entry, sky: sky[entry.date] }));
+});
+const haikuByDate = new Map(readMonths('haiku').map((entry) => [entry.date, entry]));
+const days = readMonths('months').map((entry) => haikuByDate.get(entry.date) ?? entry)
+  .sort((first, second) => first.date.localeCompare(second.date))
+  .map(({ sky: haikuSky, ...entry }) => ({ ...entry, ...(entry.format === 'haiku' ? { skyHaiku: haikuSky } : {}), sky: sky[entry.date] }));
 
-const body = days.map((entry) => `<section id="d${entry.date}" class="${entry.des ? 'des' : ''}">
+const poem = (lines) => `<p class="haiku">${lines.map(prose).join('<br>')}</p>`;
+const haikuPerson = (name, card) => `<div class="person"><h3>${name} <small>${card.emblem} · ${card.stone} · ${card.element}</small></h3>${poem(card.haiku)}</div>`;
+
+function haikuSection(entry) {
+  return `<section id="d${entry.date}" class="haiku-day ${entry.des ? 'des' : ''}">
+  <h2>${entry.date} · ${escape(entry.title)} ${entry.des ? '<span class="seal">ΔΕΣ</span>' : ''} <span class="seal">haiku</span></h2>
+  <p class="meta">${entry.sky.phaseName} · Moon in ${entry.sky.moonSign} · ${Math.round(entry.sky.illumination * 100)}% · mood: ${entry.together.mood}</p>
+  ${poem(entry.skyHaiku)}
+  <div class="people">${haikuPerson('🔥 Joel', entry.joel)}${haikuPerson('🏔️ Nancy', entry.nancy)}</div>
+  ${entry.gift ? `<div class="person"><h3>🎁 Gift for ${entry.gift.to}</h3>${poem(entry.gift.haiku)}</div>` : ''}
+  <p class="together"><b>Together:</b> ${prose(entry.together.text)}</p>
+  <p class="together"><b>Pick:</b> ${prose(entry.pick.prompt)} <i>${entry.pick.options.map(escape).join(' · ')}</i></p>
+  ${showGames ? gameBlock(games.get(entry.date)) : ''}
+</section>`;
+}
+
+const body = days.map((entry) => (entry.format === 'haiku' ? haikuSection(entry) : `<section id="d${entry.date}" class="${entry.des ? 'des' : ''}">
   <h2>${entry.date} · ${escape(entry.title)} ${entry.des ? '<span class="seal">ΔΕΣ</span>' : ''}</h2>
   <p class="meta">${entry.sky.phaseName} · Moon in ${entry.sky.moonSign} · ${Math.round(entry.sky.illumination * 100)}% · mood: ${entry.together.mood}</p>
   <p class="story">${prose(entry.skyStory)}</p>
   <div class="people">${person('🔥 Joel', entry.joel)}${person('🏔️ Nancy', entry.nancy)}</div>
   <p class="together"><b>Together:</b> ${prose(entry.together.text)}</p>
   ${showGames ? gameBlock(games.get(entry.date)) : ''}
-</section>`).join('\n');
+</section>`)).join('\n');
 
 const index = days.map((entry) => `<a href="#d${entry.date}">${entry.date.slice(5)}</a>`).join(' ');
 
@@ -54,7 +74,7 @@ writeFileSync(here('./review.html'), `<!doctype html><html lang="en"><head><meta
   section.des { background: #fff6dc; }
   h2 { font-size: 1.1rem; margin: 0; } h3 { font-size: 1rem; margin: 0 0 4px; } h3 small { font: 12px system-ui, sans-serif; color: #777; }
   .meta { font: 12px system-ui, sans-serif; color: #777; margin: 2px 0 8px; }
-  .story { font-style: italic; } .people { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .story, .haiku { font-style: italic; } .haiku { font-size: 1.1rem; } .people { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .seal { font: bold 12px system-ui; background: #f2c46d; padding: 2px 6px; border-radius: 8px; }
   u { text-decoration: underline dotted #b07d1a; }
   .game { font: 14px/1.5 system-ui, sans-serif; background: #f1ecff; padding: 8px 10px; border-radius: 8px; }
