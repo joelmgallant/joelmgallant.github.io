@@ -3,9 +3,8 @@
 import { randomUUID } from 'node:crypto';
 import { createGameRoutes, gameKey } from './game-routes.mjs';
 import { fail, parseBody, respond, signShape } from './http.mjs';
-import { exchangeNudge } from './nudges.mjs';
 import { NO_PUSH, createPushRoutes } from './push.mjs';
-import { AUDIO_TYPES, PEOPLE, addDays, answerFromBody, dayStatus, halifaxToday, isRevealed, otherPerson, personForKey,
+import { AUDIO_TYPES, PEOPLE, addDays, answerFromBody, dayStatus, halifaxToday, isRevealed, personForKey,
   shapeExchange, validateAnswer } from './core.mjs';
 
 const UPLOADS = {
@@ -14,7 +13,7 @@ const UPLOADS = {
 };
 
 export function createHandler({ store, media, hashes, batch, games = {}, push = NO_PUSH, now = () => new Date() }) {
-  const game = createGameRoutes({ store, media, games, push, now });
+  const game = createGameRoutes({ store, media, games, now });
   const pushRoutes = createPushRoutes(push);
   async function getExchange(person, date, status) {
     const item = (await store.get(date)) ?? { date };
@@ -29,7 +28,6 @@ export function createHandler({ store, media, hashes, batch, games = {}, push = 
     const existing = (await store.get(date)) ?? { date };
     if (!status.open || isRevealed(existing, status)) return fail(409, 'this round is closed');
     const item = await store.putAnswer(date, person, answerFromBody(body, now()));
-    await push.notify(otherPerson(person), date, exchangeNudge(existing, item, person, date, halifaxToday(now())));
     return respond(200, await signShape(shapeExchange(item, person, status), media));
   }
 

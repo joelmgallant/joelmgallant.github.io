@@ -7,6 +7,9 @@
 #   bash deploy.sh                                              # keep the hashes already deployed
 #   EXTRA_ORIGIN=http://localhost:8811 bash deploy.sh           # also allow a dev origin (CORS)
 #
+# Daily push: an EventBridge rule (fm-daily-push) invokes the function every quarter hour with {"fmDaily":true};
+# the function sends each subscribed person their haiku once a day at the time they chose (src/daily.mjs).
+#
 # Push notifications: the VAPID key pair is read from ~/.secrets/tokens/fm-exchange-vapid-{public,private}
 # at deploy time (or kept from the deployed function when those files are missing) and handed to AWS
 # through a mode-600 temp file, never on a command line.
@@ -71,8 +74,10 @@ ROLE_ARN=$(aws_ iam get-role --role-name "$ROLE" --query Role.Arn --output text)
 # --- Package ----------------------------------------------------------------
 DIST="${HERE}/dist"
 rm -rf "$DIST" && mkdir -p "$DIST/pkg"
-[[ -f "${HERE}/games.json" ]] || { echo "games.json missing: run node ../build.mjs first" >&2; exit 1; }
-cp -R "${HERE}/src" "${HERE}/package.json" "${HERE}/package-lock.json" "${HERE}/games.json" "$DIST/pkg/"
+for built in games.json daily.json; do
+  [[ -f "${HERE}/${built}" ]] || { echo "${built} missing: run node ../build.mjs first" >&2; exit 1; }
+done
+cp -R "${HERE}/src" "${HERE}/package.json" "${HERE}/package-lock.json" "${HERE}/games.json" "${HERE}/daily.json" "$DIST/pkg/"
 (cd "$DIST/pkg" && npm ci --omit=dev --silent && zip -qr "$DIST/function.zip" .)
 echo "packaged $(du -h "$DIST/function.zip" | cut -f1)"
 
@@ -133,6 +138,18 @@ aws_ lambda add-permission --function-name "$FUNCTION" --statement-id fm-url-pub
   --action lambda:InvokeFunctionUrl --principal '*' --function-url-auth-type NONE >/dev/null 2>&1 || true
 aws_ lambda add-permission --function-name "$FUNCTION" --statement-id fm-url-invoke \
   --action lambda:InvokeFunction --principal '*' --invoked-via-function-url >/dev/null 2>&1 || true
+
+# --- Daily push tick ----------------------------------------------------------
+RULE=fm-daily-push
+FUNCTION_ARN=$(aws_ lambda get-function --function-name "$FUNCTION" --query Configuration.FunctionArn --output text)
+aws_ events put-rule --name "$RULE" --schedule-expression 'cron(0/15 * * * ? *)' --state ENABLED \
+  --description 'Fire & Mountain daily haiku push tick' >/dev/null
+RULE_ARN=$(aws_ events describe-rule --name "$RULE" --query Arn --output text)
+aws_ lambda add-permission --function-name "$FUNCTION" --statement-id fm-daily-tick --action lambda:InvokeFunction \
+  --principal events.amazonaws.com --source-arn "$RULE_ARN" >/dev/null 2>&1 || true
+TARGETS=$(node -e 'console.log(JSON.stringify([{ Id: "fm-exchange", Arn: process.argv[1], Input: JSON.stringify({ fmDaily: true }) }]))' "$FUNCTION_ARN")
+aws_ events put-targets --rule "$RULE" --targets "$TARGETS" >/dev/null
+echo "daily push tick: ${RULE} every 15 minutes"
 
 URL=$(aws_ lambda get-function-url-config --function-name "$FUNCTION" --query FunctionUrl --output text)
 echo "function URL: ${URL}"

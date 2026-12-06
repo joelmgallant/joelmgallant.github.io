@@ -1,6 +1,7 @@
-// Web Push for the exchange: per-person subscriptions in DynamoDB (item push#<person>) and nudge delivery.
+// Web Push for the exchange: per-person subscriptions and daily time in DynamoDB (item push#<person>) and delivery.
 // `send` is web-push's sendNotification, injected so this can be tested without the network.
 // Each (date, person, kind) is sent at most once, recorded in item pushlog#<date>.
+import { DAILY_TIMES, DEFAULT_DAILY_AT } from './daily.mjs';
 import { fail, parseBody, respond } from './http.mjs';
 
 const MAX_SUBSCRIPTIONS = 5;
@@ -35,12 +36,15 @@ export function createPush({ store, vapid, send, now = () => new Date(), log = c
     if (kept.length !== subs.length) await save(person, kept);
   }
 
-  /** Sends `nudge` to every device of `person`, once per day and kind. Never throws. */
+  const getDailyAt = async (person) => (await store.get(subsKey(person)))?.dailyAt ?? DEFAULT_DAILY_AT;
+  const setDailyAt = (person, dailyAt) => store.setField(subsKey(person), 'dailyAt', dailyAt);
+
+  /** Sends `nudge` to every device of `person`, once per day and kind; true when it went out. Never throws. */
   async function notify(person, date, nudge) {
-    if (!enabled || !nudge) return;
+    if (!enabled || !nudge) return false;
     try {
       const first = await store.setField(`pushlog#${date}`, `${person}_${nudge.kind}`, now().toISOString(), { ifAbsent: true });
-      if (!first) return;
+      if (!first) return false;
       const subs = await list(person);
       const payload = JSON.stringify({ title: nudge.title, body: nudge.body, url: nudge.url, tag: `${date}-${nudge.kind}` });
       const options = { vapidDetails: vapid, TTL: TTL_SECONDS, timeout: SEND_TIMEOUT_MS };
@@ -52,20 +56,29 @@ export function createPush({ store, vapid, send, now = () => new Date(), log = c
         }
       }));
       if (gone.length) await save(person, subs.filter((saved) => !gone.includes(saved.endpoint)));
+      return true;
     } catch (error) {
       log.warn('push notify failed', error.message);
+      return false;
     }
   }
 
-  return { publicKey: enabled ? vapid.publicKey : null, subscribe, unsubscribe, notify };
+  return { publicKey: enabled ? vapid.publicKey : null, subscribe, unsubscribe, notify, getDailyAt, setDailyAt };
 }
 
-export const NO_PUSH = { publicKey: null, subscribe: async () => {}, unsubscribe: async () => {}, notify: async () => {} };
+export const NO_PUSH = { publicKey: null, subscribe: async () => {}, unsubscribe: async () => {}, notify: async () => false,
+  getDailyAt: async () => DEFAULT_DAILY_AT, setDailyAt: async () => {} };
 
 /** Routes for managing subscriptions; they need a key but no date. `push` defaults to a no-op. */
 export function createPushRoutes(push = NO_PUSH) {
   return {
-    'GET /push': async () => respond(200, { publicKey: push.publicKey }),
+    'GET /push': async (person) => respond(200, { publicKey: push.publicKey, dailyAt: await push.getDailyAt(person) }),
+    'PUT /push/time': async (person, event) => {
+      const dailyAt = parseBody(event)?.dailyAt;
+      if (!DAILY_TIMES.includes(dailyAt)) return fail(400, `dailyAt must be one of ${DAILY_TIMES.join(', ')}`);
+      await push.setDailyAt(person, dailyAt);
+      return respond(200, { dailyAt });
+    },
     'PUT /push': async (person, event) => {
       const subscription = parseBody(event)?.subscription;
       const error = validateSubscription(subscription);

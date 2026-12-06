@@ -43,7 +43,7 @@ function setup() {
 
 test('GET /push hands out the public key', async () => {
   const { call } = setup();
-  assert.deepEqual((await call('GET', '/push', 'nancy-key')).body, { publicKey: 'BPUBLIC' });
+  assert.deepEqual((await call('GET', '/push', 'nancy-key')).body, { publicKey: 'BPUBLIC', dailyAt: '08:00' });
   assert.equal((await call('GET', '/push', 'stranger')).status, 401);
 });
 
@@ -56,26 +56,22 @@ test('PUT /push saves a valid subscription and rejects junk; PUT /push/off remov
   assert.equal(store.items.get('push#nancy').subs.length, 0);
 });
 
-test('an Exchange answer nudges the other person only', async () => {
+test('answers no longer nudge anyone: the daily haiku is the only push', async () => {
   const { sent, call } = setup();
   await call('PUT', '/push', 'joel-key', { body: { subscription: SUB('joel') } });
   await call('PUT', '/push', 'nancy-key', { body: { subscription: SUB('nancy') } });
-  await call('PUT', '/exchange', 'nancy-key', { query: { date: D }, body: { text: 'Lighthouse' } });
-  assert.deepEqual(sent.map((one) => [one.to, one.tag]), [[SUB('joel').endpoint, `${D}-exchange-answered`]]);
-  await call('PUT', '/exchange', 'nancy-key', { query: { date: D }, body: { text: 'Harbour' } });
-  assert.equal(sent.length, 1, 'an edit sends nothing');
-  await call('PUT', '/exchange', 'joel-key', { query: { date: D }, body: { text: 'Tide' } });
-  assert.deepEqual(sent.at(-1).to, SUB('nancy').endpoint);
-  assert.equal(sent.at(-1).tag, `${D}-exchange-revealed`);
+  await call('PUT', '/exchange', 'nancy-key', { query: { date: D }, body: { pick: 1, guess: 2 } });
+  await call('PUT', '/exchange', 'joel-key', { query: { date: D }, body: { pick: 1, guess: 0 } });
+  assert.equal((await call('PUT', '/game', 'joel-key', { query: { date: D }, body: { text: 'a cat' } })).status, 200);
+  assert.equal(sent.length, 0);
 });
 
-test('a Bonus Round answer nudges the other person, and failed writes send nothing', async () => {
-  const { sent, call } = setup();
-  await call('PUT', '/push', 'nancy-key', { body: { subscription: SUB('nancy') } });
-  assert.equal((await call('PUT', '/game', 'joel-key', { query: { date: D }, body: { text: '' } })).status, 400);
-  assert.equal(sent.length, 0);
-  assert.equal((await call('PUT', '/game', 'joel-key', { query: { date: D }, body: { text: 'a cat' } })).status, 200);
-  assert.deepEqual(sent.map((one) => one.tag), [`${D}-game-answered`]);
-  assert.match(sent[0].body, /Joel/);
-  assert.doesNotMatch(sent[0].body, /cat/);
+test('PUT /push/time saves a daily time from the list; GET /push reports it', async () => {
+  const { call } = setup();
+  assert.equal((await call('GET', '/push', 'nancy-key')).body.dailyAt, '08:00');
+  assert.equal((await call('PUT', '/push/time', 'nancy-key', { body: { dailyAt: '07:15' } })).status, 400);
+  const saved = await call('PUT', '/push/time', 'nancy-key', { body: { dailyAt: '18:00' } });
+  assert.deepEqual(saved, { status: 200, body: { dailyAt: '18:00' } });
+  assert.equal((await call('GET', '/push', 'nancy-key')).body.dailyAt, '18:00');
+  assert.equal((await call('GET', '/push', 'joel-key')).body.dailyAt, '08:00');
 });
