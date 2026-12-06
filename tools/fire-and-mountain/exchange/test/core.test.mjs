@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { hashKey, personForKey, halifaxToday, addDays, dayStatus, normalizeAnswerText, isMatch,
-  validateAnswer, shapeExchange } from '../src/core.mjs';
+  validateAnswer, shapeExchange, answerFromBody } from '../src/core.mjs';
 
 const HASHES = { joel: hashKey('joel-key'), nancy: hashKey('nancy-key') };
 const BATCH = { firstDay: '2026-11-10', lastDay: '2027-11-09' };
@@ -93,4 +93,28 @@ test('shapeExchange reveals a lone answer once the day closes', () => {
   assert.equal(shaped.them.answer.text, 'late');
   assert.equal(shaped.match, false);
   assert.equal(shaped.open, false);
+});
+
+test('validateAnswer accepts a pick with a guess, alone or with a note', () => {
+  assert.equal(validateAnswer({ pick: 2, guess: 0 }, '2026-12-10', 'joel'), null);
+  assert.equal(validateAnswer({ pick: 3, guess: 3, text: 'obviously' }, '2026-12-10', 'joel'), null);
+});
+
+test('validateAnswer rejects half a pick and out-of-range options', () => {
+  assert.match(validateAnswer({ pick: 1 }, '2026-12-10', 'joel'), /pick and guess/);
+  assert.match(validateAnswer({ guess: 1 }, '2026-12-10', 'joel'), /pick and guess/);
+  assert.match(validateAnswer({ pick: 4, guess: 0 }, '2026-12-10', 'joel'), /0-3/);
+  assert.match(validateAnswer({ pick: '1', guess: 0 }, '2026-12-10', 'joel'), /0-3/);
+  assert.match(validateAnswer({ pick: 1.5, guess: 0 }, '2026-12-10', 'joel'), /0-3/);
+});
+
+test('answerFromBody keeps the pick and guess', () => {
+  const answer = answerFromBody({ pick: 1, guess: 2, text: ' hi ' }, new Date('2026-12-10T12:00:00Z'));
+  assert.deepEqual(answer, { updatedAt: '2026-12-10T12:00:00.000Z', text: 'hi', pick: 1, guess: 2 });
+});
+
+test('isMatch compares picks when both answers have one, whatever the notes say', () => {
+  assert.equal(isMatch({ joel: { pick: 2, guess: 1, text: 'a' }, nancy: { pick: 2, guess: 0, text: 'b' } }), true);
+  assert.equal(isMatch({ joel: { pick: 2, guess: 1, text: 'same' }, nancy: { pick: 1, guess: 2, text: 'same' } }), false);
+  assert.equal(isMatch({ joel: { pick: 0, guess: 0 }, nancy: { text: 'zero' } }), false);
 });

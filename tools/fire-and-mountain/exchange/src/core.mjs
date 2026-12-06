@@ -51,8 +51,15 @@ export function normalizeAnswerText(text) {
     .trim().split(/\s+/).filter(Boolean).join(' ').replace(/^(a|an|the) /, '');
 }
 
+const hasPick = (answer) => Number.isInteger(answer?.pick);
+const PICK_OPTIONS = 4;
+const isOption = (value) => Number.isInteger(value) && value >= 0 && value < PICK_OPTIONS;
+
+/** Same pick when both answers have one (haiku days); otherwise the same normalized text. */
 export function isMatch(item) {
-  const [first, second] = PEOPLE.map((person) => item[person]?.text);
+  const answers = PEOPLE.map((person) => item[person]);
+  if (answers.every(hasPick)) return answers[0].pick === answers[1].pick;
+  const [first, second] = answers.map((answer) => answer?.text);
   if (!first || !second) return false;
   const normalized = normalizeAnswerText(first);
   return normalized.length > 0 && normalized === normalizeAnswerText(second);
@@ -61,7 +68,10 @@ export function isMatch(item) {
 /** Error message for an answer body, or null when it is acceptable. */
 export function validateAnswer(body, date, person) {
   const text = typeof body?.text === 'string' ? body.text.trim() : '';
-  if (!text && !body?.photoKey && !body?.audioKey) return 'answer is empty';
+  const picked = body?.pick !== undefined || body?.guess !== undefined;
+  if (picked && (body.pick === undefined || body.guess === undefined)) return 'pick and guess go together';
+  if (picked && !(isOption(body.pick) && isOption(body.guess))) return `pick and guess must be options 0-${PICK_OPTIONS - 1}`;
+  if (!text && !body?.photoKey && !body?.audioKey && !picked) return 'answer is empty';
   if (text.length > MAX_TEXT) return `text is longer than ${MAX_TEXT} characters`;
   const prefix = `${date}/${person}/`;
   if (body.photoKey && !String(body.photoKey).startsWith(`${prefix}photo-`)) return 'photoKey does not belong to you for this date';
@@ -79,6 +89,7 @@ export function answerFromBody(body, now) {
   if (text) answer.text = text;
   if (body.photoKey) answer.photoKey = body.photoKey;
   if (body.audioKey) { answer.audioKey = body.audioKey; answer.audioType = body.audioType; }
+  if (body.pick !== undefined) { answer.pick = body.pick; answer.guess = body.guess; }
   return answer;
 }
 
