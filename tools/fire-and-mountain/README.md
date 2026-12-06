@@ -8,7 +8,7 @@ Design: `docs/superpowers/specs/2026-11-09-fire-and-mountain-daily-reading-desig
 
 **2026-11-10 to 2027-11-09.** After 2027-11-09 the page shows "The cards are being reshuffled…". Start the renewal in early October 2027.
 
-## Haiku pilot (2026-12-10 to 2027-01-21)
+## Haiku pilot (2026-12-06 to 2027-01-21)
 
 Spec: `docs/superpowers/specs/2026-12-05-fire-and-mountain-haiku-pilot-design.md`. Three haiku a day, a pick + guess Exchange, and one opt-in daily push carrying the haiku.
 

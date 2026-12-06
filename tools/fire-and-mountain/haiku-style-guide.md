@@ -1,6 +1,6 @@
 # Haiku Style Guide: Fire & Mountain pilot
 
-The haiku pilot runs 2026-12-10 to 2027-01-21. Read `style-guide.md` first: **who Joel and Nancy are, their lore, the tarot spread, DES, and the Never list all still apply, word for word.** This guide covers only what changes.
+The haiku pilot runs 2026-12-06 to 2027-01-21. Read `style-guide.md` first: **who Joel and Nancy are, their lore, the tarot spread, DES, and the Never list all still apply, word for word.** This guide covers only what changes.
 
 ## The idea
 
@@ -55,7 +55,8 @@ About one day in seven (3 in each month of the pilot). The coincidence lives in 
 
 ## Big days in the pilot
 
-- **Dec 10**: the first haiku day ever, on a **new moon in Capricorn** (Nancy's sign). A fresh start: something small and new begins.
+- **Dec 6**: the first haiku day ever (the last Scorpio sliver); Dec 7–9 are new-moon days in Sagittarius.
+- **Dec 10**: a **new moon in Capricorn** (Nancy's sign). A fresh start: something small and new begins.
 - **Dec 13–14**: the Geminid meteor shower peaks (real). Make wishes accordingly.
 - **Dec 17–19, Jan 14–15**: the moon visits Aries, Joel's sign.
 - **Dec 21**: the winter solstice, the longest night. Gift haiku to Nancy, the Light Returning, on the eve of her birthday.

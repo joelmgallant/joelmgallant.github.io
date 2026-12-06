@@ -1,6 +1,182 @@
 [
   {
     "format": "haiku",
+    "date": "2026-12-06",
+    "title": "The Day of Fewer Words",
+    "sky": [
+      "last sliver of moon",
+      "Scorpio trades its trench coat",
+      "for seventeen beats"
+    ],
+    "joel": {
+      "haiku": [
+        "the Tiger, mid-speech",
+        "is handed a smaller page",
+        "and grins. less is loud."
+      ],
+      "emblem": "fire-tiger",
+      "stone": "pearl",
+      "element": "wind"
+    },
+    "nancy": {
+      "haiku": [
+        "Sunday on the shore",
+        "the tide writes three lines in foam",
+        "and signs it with shells"
+      ],
+      "emblem": "shore",
+      "stone": "diamond",
+      "element": "heart"
+    },
+    "together": {
+      "mood": "spark",
+      "text": "A new rhythm starts today. Read slow, tap once, then tell each other your favourite line."
+    },
+    "pick": {
+      "prompt": "Today's best line belongs to…",
+      "options": [
+        "the sly moon",
+        "the Tiger",
+        "the tide",
+        "all of them, obviously"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-07",
+    "title": "The Day of the Archer's Arrow",
+    "sky": [
+      "no moon, just a bow",
+      "the archer aims at nothing",
+      "and hits it, bullseye"
+    ],
+    "joel": {
+      "haiku": [
+        "Monday at the desk",
+        "you string one arrow, not ten",
+        "the [[Knight of Wands]] nods"
+      ],
+      "emblem": "cabin",
+      "stone": "ruby",
+      "element": "earth"
+    },
+    "nancy": {
+      "haiku": [
+        "a moonless morning",
+        "the Wood Rat sees in the dark",
+        "what the day is for"
+      ],
+      "emblem": "wood-rat",
+      "stone": "pearl",
+      "element": "fire"
+    },
+    "together": {
+      "mood": "focus",
+      "text": "Each aim at one thing this week, name it in one word, and keep the rest a secret."
+    },
+    "pick": {
+      "prompt": "This week's one target is…",
+      "options": [
+        "a finished project",
+        "a tidy inbox",
+        "a quiet evening",
+        "pure mischief"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-08",
+    "title": "The Day of the Same Song",
+    "sky": [
+      "zero percent moon",
+      "Sagittarius hums low",
+      "the dark knows the tune"
+    ],
+    "joel": {
+      "haiku": [
+        "a song in your head",
+        "since breakfast, the same four notes",
+        "she's humming it too"
+      ],
+      "emblem": "fire-tiger",
+      "stone": "diamonds-stacked",
+      "element": "water"
+    },
+    "nancy": {
+      "haiku": [
+        "you hum at the sink",
+        "an old tune with no title",
+        "don't even scream. same."
+      ],
+      "emblem": "shore",
+      "stone": "onyx",
+      "element": "wind"
+    },
+    "together": {
+      "mood": "mischief",
+      "text": "Same song stuck in both heads? DES. Text each other its title, or your best wrong guess."
+    },
+    "pick": {
+      "prompt": "The song stuck in my head is…",
+      "options": [
+        "an old ballad",
+        "a jingle",
+        "a lullaby",
+        "something I made up"
+      ]
+    },
+    "des": true
+  },
+  {
+    "format": "haiku",
+    "date": "2026-12-09",
+    "title": "The Day of the Cleared Corner",
+    "sky": [
+      "the archer's last night",
+      "packs a quiver for the goat",
+      "who arrives at dawn"
+    ],
+    "joel": {
+      "haiku": [
+        "Wednesday, woodstove lit",
+        "a friend calls just to say hi",
+        "stay on. let them give."
+      ],
+      "emblem": "cabin",
+      "stone": "ruby",
+      "element": "heart"
+    },
+    "nancy": {
+      "haiku": [
+        "mother of pearl gleams",
+        "the Wood Rat clears one corner",
+        "for something to come"
+      ],
+      "emblem": "wood-rat",
+      "stone": "pearl",
+      "element": "water"
+    },
+    "together": {
+      "mood": "patience",
+      "text": "Tomorrow the moon starts over. Tonight, clear one small space for whatever begins."
+    },
+    "pick": {
+      "prompt": "Tonight's clearing is mostly…",
+      "options": [
+        "the counter",
+        "my calendar",
+        "my head",
+        "the junk drawer"
+      ]
+    },
+    "des": false
+  },
+  {
+    "format": "haiku",
     "date": "2026-12-10",
     "title": "The Day of the Empty Jar",
     "sky": [

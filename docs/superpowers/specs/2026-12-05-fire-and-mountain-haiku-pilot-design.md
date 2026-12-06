@@ -9,7 +9,7 @@ The long-form readings (~400 words a day) ask a lot of the reader, and the Excha
 
 ## Scope
 
-A 6-week pilot, **2026-12-10 to 2027-01-21** (43 days; it opens on a new moon in Capricorn and closes on a full moon, and Nancy's birthday on Dec 22 is a full moon). After it, Joel and Nancy decide whether to keep haiku (more months written the same way) or revert (delete the two haiku files and rebuild). The long-form days stay in the repo, untouched.
+A pilot from **2026-12-06 to 2027-01-21** (47 days; Joel moved the start up from Dec 10 to launch day, so Dec 6-9 were written as a lead-in to the Dec 10 new moon in Capricorn; it closes on a full moon, and Nancy's birthday on Dec 22 is a full moon). After it, Joel and Nancy decide whether to keep haiku (more months written the same way) or revert (delete the two haiku files and rebuild). The long-form days stay in the repo, untouched.
 
 ## 1. Reading: three haiku
 
@@ -46,7 +46,7 @@ On a haiku day the Exchange prompt is `pick.prompt`. Each person taps one of the
 
 ## 4. Rhythm config
 
-`tools/fire-and-mountain/rhythm.json` holds date-ranged rules for which weekdays show the Bonus Round. The pilot rule is Saturday and Sunday only, 2026-12-10 to 2027-01-21; dates no rule covers keep the Bonus Round daily. Changing the rhythm means editing this file, rebuilding and redeploying. Hidden days are left out of both the day files and `exchange/games.json`; the game sources are untouched.
+`tools/fire-and-mountain/rhythm.json` holds date-ranged rules for which weekdays show the Bonus Round. The pilot rule is Saturday and Sunday only, 2026-12-06 to 2027-01-21; dates no rule covers keep the Bonus Round daily. Changing the rhythm means editing this file, rebuilding and redeploying. Hidden days are left out of both the day files and `exchange/games.json`; the game sources are untouched.
 
 ## 5. Page refresh
 
