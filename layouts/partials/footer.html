@@ -1,3 +1,11 @@
 <footer class="footer">
-  <p>© {{ site.Params.profile.firstname }} {{ site.Params.profile.lastname }}, {{ now.Year }}</p>
+  <p>© {{ site.Params.profile.firstname }} {{ site.Params.profile.lastname }}, <span data-footer-year>{{ now.Year }}</span></p>
 </footer>
+{{- /* The year above is stamped at build time. This keeps it current between deploys. */ -}}
+<script>
+  (function () {
+    var yearEl = document.querySelector('[data-footer-year]');
+    var currentYear = new Date().getFullYear();
+    if (yearEl && currentYear > Number(yearEl.textContent)) yearEl.textContent = currentYear;
+  })();
+</script>
