@@ -38,6 +38,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--accent);
+  font-weight: 400;
   margin: 0 0 0.6rem;
 }
 

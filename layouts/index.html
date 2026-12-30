@@ -9,17 +9,17 @@
         </header>
 
         <section>
-          <p class="label">// now</p>
+          <h2 class="label"><span aria-hidden="true">// </span>now</h2>
           <p>{{ $copy.now }}</p>
         </section>
 
         <section>
-          <p class="label">// also</p>
+          <h2 class="label"><span aria-hidden="true">// </span>also</h2>
           <p>{{ $copy.also }}</p>
         </section>
 
         <section>
-          <p class="label">// selected work</p>
+          <h2 class="label"><span aria-hidden="true">// </span>selected work</h2>
           <div class="work">
             {{ range $copy.work }}
             <div class="work__cell">
@@ -32,14 +32,14 @@
         </section>
 
         <section>
-          <p class="label">// before</p>
+          <h2 class="label"><span aria-hidden="true">// </span>before</h2>
           <ul class="before">
             {{ range $copy.before }}<li>{{ . }}</li>{{ end }}
           </ul>
         </section>
 
         <section>
-          <p class="label">// contact</p>
+          <h2 class="label"><span aria-hidden="true">// </span>contact</h2>
           <div class="contact">
             <a class="btn btn--accent" href="mailto:{{ $contacts.email }}">get in touch</a>
             <a class="btn" href="https://www.linkedin.com/in/{{ $contacts.linkedin }}">linkedin</a>
@@ -48,6 +48,6 @@
           </div>
         </section>
 
-        <a class="door" href="/play/"><span class="door__prompt">$</span> cd play/ <span class="door__dot"></span></a>
+        <a class="door" href="/play/"><span class="door__prompt" aria-hidden="true">$</span> cd play/ <span class="door__dot"></span></a>
       </div>
 {{ end }}
