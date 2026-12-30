@@ -1,0 +1,33 @@
+headline = "I build software and lead the"
+headline_accent = "teams that ship it."
+
+now = "CTO at Swarmio, where we build sovereign AI delivery platforms for telecom operators: multi-tenant gateways, in-country inference and per-tenant metering."
+
+also = "I also take on consulting work: designing, building and shipping products for a small number of clients, hands on, from first sketch to production."
+
+before = [
+  "Phoneme-based voice recognition built on neural networks",
+  "R&D for Nintendo Wii and Microsoft Kinect projects",
+  "Educational software for Kaplan K12",
+  "Interactive products for A&E and National Geographic",
+]
+
+[[work]]
+title = "Sovereign AI platform"
+detail = "AI delivery for telecom operators, running inside the borders it belongs to"
+when = "now"
+
+[[work]]
+title = "Construction management"
+detail = "Invoicing, billing rules and accounting sync for a construction platform"
+when = "consulting"
+
+[[work]]
+title = "Care monitoring"
+detail = "Mobile app, web admin and a watch device for a health platform"
+when = "consulting"
+
+[[work]]
+title = "Regulated sportsbooks"
+detail = "Real-money wagering platforms, from early mobile to regulated markets"
+when = "earlier"
