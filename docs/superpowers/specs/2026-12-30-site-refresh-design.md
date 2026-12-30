@@ -179,3 +179,31 @@ Joel has reviewed the site locally.
 - Any change to the unlisted pages, the music map, the ball-stats Lambda, or analytics.
 - New blog posts.
 - Naming consulting clients.
+
+## Amendments found while planning
+
+These replace the matching statements above.
+
+- **Hugo version.** The current site does not build on local Hugo 0.172.4: the theme
+  needs libsass and `layouts/telos/list.html` calls `site.Data`, which newer Hugo
+  removed. CI moves from 0.155.3 to 0.172.4 (one line in `.github/workflows/hugo.yml`)
+  and telos changes one token (`site.Data` to `hugo.Data`), so local and CI builds
+  match. The telos output is compared byte for byte against a build of `trunk`.
+- **Taxonomy feeds.** `/categories/index.xml` and `/tags/index.xml` are empty feeds
+  Hugo generates by default. Taxonomies are disabled, so these two URLs go away.
+- **Theme images.** Three images move to `static/images/`, not four:
+  `static/images/headshot.jpg` already exists and already overrides the theme's copy.
+- **Ball modules** are `.mjs` files (`assets/js/ball/*.mjs`), matching the repo's other
+  modules and letting `node:test` import them directly. Tests live in
+  `tools/site/test/`.
+- **No icon partial.** Contact links are text buttons, so `partials/icon.html` is not
+  needed.
+- **Blog styles** live in `assets/css/blog.css`, loaded only on blog pages.
+- **Faint text colour** is `#7d8595` instead of `#6c7484`, to pass 4.5:1 contrast at
+  small sizes.
+- **Circle obstacles are dropped.** They existed only for the old portrait. The ball
+  collides with rectangles; tiles are marked `data-ball-solid`.
+- **Nudging uses `pointerdown`**, and a press that nudges the ball does not follow the
+  link underneath it.
+- **Counters show on page load** on the ball tile, instead of appearing only after the
+  first nudge.
