@@ -1,59 +1,53 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
-## Project Overview
+## Project overview
 
-Personal portfolio/identity website for Joel Gallant, hosted at **joelmgallant.com** via GitHub Pages. Built with Hugo using the `awesome-identity` theme (a single-page identity/portfolio theme).
+Personal site for Joel Gallant at **joelmgallant.com**, hosted on GitHub Pages and built with Hugo. There is no theme: every layout is in `layouts/`.
 
-## Build & Development Commands
+The site has two public halves and a set of unlisted pages:
+
+- `/` is the professional landing page. Its copy is in `data/landing.toml`.
+- `/play/` is the playground: links to the music map and the blog, plus the physics ball.
+- `/posts/` is the blog.
+- Unlisted pages live under `static/` (`dnd`, `fire-and-mountain`, `doom`, `folk-tastes`, `emoji`) and `/telos/`. They are built for specific people. Never link to them from `/`, `/play/` or `/posts/`.
+
+## Commands
 
 ```bash
-# Local dev server (hot reload on http://localhost:1313)
-hugo server
-
-# Production build (outputs to ./public)
-hugo --minify
-
-# Production build with custom base URL (used in CI)
-hugo --minify --baseURL "https://joelmgallant.com/"
+hugo server                                   # dev server on http://localhost:1313
+hugo --minify --panicOnWarning -d public      # production build; must exit 0
+node tools/site/check-site.mjs public         # URL baseline and unlisted-link check
+node --test tools/site/test/*.test.mjs                  # site tooling and ball tests
 ```
 
-Hugo version in CI: **0.102.3** (extended). Local Homebrew version may be newer — be aware of potential incompatibilities.
+Hugo is **0.172.4 extended** locally and in CI (`HUGO_VERSION` in `.github/workflows/hugo.yml`). Keep the two in step.
 
-There are no tests, linters, or formatters configured for this project.
+## Structure
 
-## Architecture
+- `layouts/_default/baseof.html`: head, meta, nav, footer, PostHog. Blocks: `head`, `main`, `scripts`.
+- `layouts/index.html`: landing page, rendered from `data/landing.toml`.
+- `layouts/play/list.html`: playground.
+- `layouts/posts/`: blog list and post. `layouts/shortcodes/joel.html` and `robot.html` are the two callouts used in posts.
+- `layouts/telos/list.html`: standalone document; does not use `baseof.html`.
+- `assets/css/site.css`: variables, base, nav, landing. `blog.css` and `play.css` load only on their pages.
+- `assets/js/ball/`: the physics ball, bundled by Hugo `js.Build` for `/play/` only.
+  - `physics.mjs`: pure movement and collision functions (tested).
+  - `obstacles.mjs`: scans the arena DOM for rectangles to bounce off. Mark an element `data-ball-solid` to make it one block.
+  - `render.mjs`: canvas drawing.
+  - `stats.mjs`: counters (localStorage plus `https://api.joelmgallant.com/ball-stats`) and PostHog events (tested).
+  - `main.mjs`: wiring and the animation loop.
+- `tools/site/`: `check-site.mjs`, its tests, and `baseline-urls.txt` (URLs that must keep existing).
 
-### Hugo Structure
+## Rules
 
-- **`config.toml`** — Site config: base URL, title, profile info (name, bio, title), contact links, footer. This is the primary file for content changes.
-- **`layouts/index.html`** — **Heavily customized** homepage that overrides the theme's `index.html`. Contains all custom CSS (glassmorphism, animations, stats section) and JavaScript (typewriter effect, rotating quotes, count-up animations) inline. This is where most site behavior lives.
-- **`layouts/_default/single.html`** — Minimal single-page layout for content pages.
-- **`themes/awesome-identity/`** — Base theme (vendored, not a submodule). Provides partials (`profile.html`, `contacts.html`, `actions.html`, `footer.html`, `opengraph.html`), SCSS assets, and the foundational layout.
-- **`content/posts/`** — Markdown content pages (currently minimal).
-- **`static/`** — Static assets served at site root (images, favicon files, `manifest.json`, resume PDF).
-
-### Theme Override Pattern
-
-The site uses Hugo's standard lookup order: files in the root `layouts/` directory override same-path files in `themes/awesome-identity/layouts/`. The homepage (`layouts/index.html`) is a full override that inlines all custom styling and interactivity while still using the theme's partials via `{{ partial "..." . }}`.
-
-### Styling
-
-- Theme base styles: `themes/awesome-identity/assets/sass/` (SCSS compiled by Hugo Pipes)
-- Custom styles: inline `<style>` block in `layouts/index.html` (gradient background, glassmorphism cards, animations, responsive breakpoints)
+- Copy on the landing page: no "for hire" or "available" wording; consulting clients are described, never named.
+- Colours and type are CSS custom properties at the top of `assets/css/site.css`. System font stacks only; no web fonts or icon fonts.
+- Links are root-relative. There is no `<base>` tag.
+- Keep source files under 200 lines.
 
 ## Deployment
 
-- **Branch**: `trunk` (not `main`/`master`)
-- **Method**: GitHub Actions workflow (`.github/workflows/hugo.yml`) builds and deploys to GitHub Pages on push to `trunk`
-- **Custom domain**: `joelmgallant.com` (configured via `CNAME` file)
-
-## Key Customizations in layouts/index.html
-
-- Gradient background with glassmorphism card effect
-- Animated stats section (years experience, team size, technologies, coffee)
-- Rotating tagline quotes showcasing career highlights (Fisher-Yates shuffle, no-repeat cycling)
-- Typewriter effect on profile title
-- Count-up number animations with IntersectionObserver
-- Hover effects on social links and profile portrait
+- Branch `trunk` deploys to GitHub Pages on push via `.github/workflows/hugo.yml`. Work on a branch.
+- Custom domain comes from the `CNAME` file.
