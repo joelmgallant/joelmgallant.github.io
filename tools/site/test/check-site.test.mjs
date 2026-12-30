@@ -24,3 +24,8 @@ test('unlistedLinks flags links into unlisted sections only', () => {
     + '<a href="https://joelmgallant.com/telos/">t</a><a href="/doomsday/">ok</a>';
   assert.deepEqual(unlistedLinks(html), ['/dnd/party-up/', 'https://joelmgallant.com/telos/']);
 });
+
+test('unlistedLinks ignores query strings and fragments', () => {
+  const html = '<a href="/telos#top">a</a><a href="/doom?x=1">b</a><a href="/music/#doom">c</a>';
+  assert.deepEqual(unlistedLinks(html), ['/telos#top', '/doom?x=1']);
+});

@@ -18,6 +18,3 @@ disableKinds = ['taxonomy', 'term']
   keywords = "Joel Gallant, CTO, software engineering, technical leadership, platform architecture, consulting, AI platforms, distributed systems"
   images = ["/images/IMG_4853.jpg"]
   author = "Joel Gallant"
-
-[params.footer]
-  copyright = "© Joel Gallant, 2026"

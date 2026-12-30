@@ -57,7 +57,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   color: var(--faint);
 }
 .nav a { text-decoration: none; }
-.nav a:hover, .nav a[aria-current="page"] { color: var(--heading); }
+.nav a:hover, .nav a[aria-current] { color: var(--heading); }
 .nav__mark { color: var(--accent); }
 .nav__links { display: flex; gap: 20px; }
 

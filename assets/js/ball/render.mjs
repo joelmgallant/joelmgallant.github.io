@@ -1,6 +1,6 @@
 // Canvas drawing for the ball, its dock socket, and particles.
 
-const PHASE_COLOR = '#FFD700';
+export const PHASE_COLOR = '#FFD700';
 
 export function lerpColor(from, to, amount) {
   const channel = (hex, start) => parseInt(hex.slice(start, start + 2), 16);

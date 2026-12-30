@@ -106,7 +106,7 @@ test('inHomeZone is true only near the upper-right corner', () => {
   assert.equal(physics.inHomeZone(ballAt(380, 200), 400), false);
 });
 
-test('stepHoming brings the ball to rest at the dock and reports it once', () => {
+test('stepHoming brings the ball to rest at the dock and reports docking', () => {
   const ball = ballAt(330, 70, 1, -1);
   const rest = physics.restPosition(400, ball);
   let docked = false;

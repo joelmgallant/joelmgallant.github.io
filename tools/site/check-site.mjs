@@ -25,7 +25,8 @@ export function extractLinks(html) {
 }
 
 function pathOf(link) {
-  return link.startsWith(SITE_ORIGIN) ? link.slice(SITE_ORIGIN.length) : link;
+  const path = link.startsWith(SITE_ORIGIN) ? link.slice(SITE_ORIGIN.length) : link;
+  return path.split(/[?#]/)[0];
 }
 
 export function unlistedLinks(html) {

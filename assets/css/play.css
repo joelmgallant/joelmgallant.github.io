@@ -119,4 +119,5 @@ a.tile:focus-visible { border-radius: 12px; }
   .tile, .tile--ball, .tile__bars i, .tile__dots i { animation: none; transition: none; }
   .tile__bars i:nth-child(odd) { transform: scaleY(0.5); }
   .tile__bars i:nth-child(even) { transform: scaleY(0.85); }
+  .play__hint { display: none; }
 }

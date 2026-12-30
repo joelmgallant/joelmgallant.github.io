@@ -108,7 +108,7 @@ function start() {
     stats.recordNudge({ ...result, wasResting });
 
     const sparkCount = 8 + Math.floor(result.force);
-    const ballColor = render.lerpColor(ball.color, '#FFD700', physics.phaseBlend(ball));
+    const ballColor = render.lerpColor(ball.color, render.PHASE_COLOR, physics.phaseBlend(ball));
     render.spawnParticles(particles, ball.x, ball.y, ballColor, Math.ceil(sparkCount / 2));
     render.spawnParticles(particles, ball.x, ball.y, CELEBRATION_COLOR, Math.floor(sparkCount / 2));
 
@@ -120,7 +120,8 @@ function start() {
   }
 
   function suppressLinkAfterNudge(event) {
-    if (!suppressNextClick) return;
+    // Keyboard clicks report detail 0 and never follow a nudging press.
+    if (!suppressNextClick || event.detail === 0) return;
     suppressNextClick = false;
     if (event.target.closest('a')) event.preventDefault();
   }
@@ -146,6 +147,7 @@ function start() {
 
   arena.addEventListener('pointerdown', onPointerDown);
   arena.addEventListener('click', suppressLinkAfterNudge, true);
+  arena.addEventListener('pointercancel', () => { suppressNextClick = false; });
   document.addEventListener('keydown', (event) => {
     const plainH = event.key === 'h' && !event.ctrlKey && !event.metaKey && !event.altKey;
     if (plainH && running && !docked) homing = true;

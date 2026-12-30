@@ -2,7 +2,7 @@
   <a class="nav__home" href="/"><span class="nav__mark">~/</span>joelmgallant</a>
   <span class="nav__links">
     <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>work</a>
-    <a href="/posts/"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>writing</a>
+    <a href="/posts/"{{ if eq .Section "posts" }} aria-current="{{ if .IsPage }}true{{ else }}page{{ end }}"{{ end }}>writing</a>
     <a href="/play/"{{ if eq .Section "play" }} aria-current="page"{{ end }}>play</a>
   </span>
 </nav>

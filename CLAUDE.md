@@ -45,9 +45,11 @@ Hugo is **0.172.4 extended** locally and in CI (`HUGO_VERSION` in `.github/workf
 - Copy on the landing page: no "for hire" or "available" wording; consulting clients are described, never named.
 - Colours and type are CSS custom properties at the top of `assets/css/site.css`. System font stacks only; no web fonts or icon fonts.
 - Links are root-relative. There is no `<base>` tag.
-- Keep source files under 200 lines.
+- Keep source files under 200 lines (`layouts/telos/list.html` is the one exception).
+- Do not rename the PostHog events `ball_nudged`, `ball_left_socket` and `ball_returned_to_socket`: the counter API in `lambda/ball-stats` counts them.
+- `static/music` is public and linked from `/play/`; everything else under `static/` except `images`, `favicon.svg` and the CV is unlisted.
 
 ## Deployment
 
 - Branch `trunk` deploys to GitHub Pages on push via `.github/workflows/hugo.yml`. Work on a branch.
-- Custom domain comes from the `CNAME` file.
+- The custom domain is set in the repository's GitHub Pages settings; the root `CNAME` file is not part of the built artifact.
