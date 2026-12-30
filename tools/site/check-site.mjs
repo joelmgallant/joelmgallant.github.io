@@ -6,7 +6,7 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const UNLISTED_PREFIXES = ['/dnd', '/fire-and-mountain', '/doom', '/folk-tastes', '/telos', '/emoji'];
-export const REQUIRED_URLS = ['/index.html', '/favicon.svg', '/posts/index.html'];
+export const REQUIRED_URLS = ['/index.html', '/favicon.svg', '/posts/index.html', '/play/index.html'];
 const SITE_ORIGIN = 'https://joelmgallant.com';
 
 export function missingUrls(baseline, built) {

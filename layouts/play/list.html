@@ -1,0 +1,40 @@
+{{ define "head" }}
+{{ $playCss := resources.Get "css/play.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $playCss.RelPermalink }}">
+{{ end }}
+
+{{ define "main" }}
+      <div class="arena" data-ball-arena>
+        <canvas id="ball-canvas" aria-hidden="true"></canvas>
+        <div class="column play">
+          <header class="play__head">
+            <h1>Off the clock.</h1>
+            <p class="lede">Things I make for fun. The ball in the corner is loose: tap right next to it.</p>
+          </header>
+
+          <a class="tile tile--music" href="/music/" data-ball-solid>
+            <b>What I listen to</b>
+            <span>An interactive map of my music</span>
+            <span class="tile__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </a>
+
+          <a class="tile tile--writing" href="/posts/" data-ball-solid>
+            <b>Writing</b>
+            {{ range first 2 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+            <span>{{ .Title }}</span>
+            {{ end }}
+            <span class="tile__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </a>
+
+          <div class="tile tile--ball" data-ball-solid>
+            <b>The ball</b>
+            <span>nudged <span id="ball-nudge-count">0</span> times &middot; made it home <span id="ball-return-count">0</span> times</span>
+          </div>
+        </div>
+      </div>
+{{ end }}
+
+{{ define "scripts" }}
+{{ $ball := resources.Get "js/ball/main.mjs" | js.Build (dict "minify" true "target" "es2019") | fingerprint }}
+    <script defer src="{{ $ball.RelPermalink }}"></script>
+{{ end }}

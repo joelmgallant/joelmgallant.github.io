@@ -1,0 +1,120 @@
+/* The arena is the ball's box: full width, at least a screen tall. */
+.arena {
+  position: relative;
+  min-height: calc(100vh - 180px);
+  padding-bottom: 3rem;
+  touch-action: manipulation;
+}
+
+#ball-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.play__head { margin: 2.5rem 0 2rem; padding-right: 72px; }
+.play__head h1 {
+  margin: 0 0 0.4rem;
+  color: var(--heading);
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 108px;
+  margin-bottom: 14px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+a.tile:hover { transform: translateY(-2px); }
+.tile b {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.tile > span { display: block; font-size: 0.9rem; opacity: 0.85; }
+
+.tile--music { background: linear-gradient(135deg, #062b3a, #0f6b7a); color: #d5fbff; }
+.tile--writing { background: linear-gradient(135deg, #2a1340, #5b1e6e); color: #f6dcff; }
+.tile--ball { background: linear-gradient(135deg, #3b0c22, #a01f55); color: #ffe0ec; }
+
+/* Music tile: equaliser bars */
+.tile .tile__bars {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 44px;
+  opacity: 0.7;
+}
+.tile__bars i {
+  display: block;
+  width: 6px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: bar-bounce 1.4s ease-in-out infinite;
+}
+.tile__bars i:nth-child(1) { animation-delay: -0.2s; }
+.tile__bars i:nth-child(2) { animation-delay: -1.1s; }
+.tile__bars i:nth-child(3) { animation-delay: -0.6s; }
+.tile__bars i:nth-child(4) { animation-delay: -0.9s; }
+.tile__bars i:nth-child(5) { animation-delay: -0.4s; }
+.tile__bars i:nth-child(6) { animation-delay: -1.3s; }
+
+@keyframes bar-bounce {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+/* Writing tile: typing dots */
+.tile .tile__dots {
+  position: absolute;
+  right: 20px;
+  top: 22px;
+  display: flex;
+  gap: 5px;
+}
+.tile__dots i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+.tile__dots i:nth-child(2) { animation-delay: 0.2s; }
+.tile__dots i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
+}
+
+/* Ball tile: slow glow */
+.tile--ball { animation: tile-glow 3.5s ease-in-out infinite; }
+
+@keyframes tile-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(231, 60, 126, 0); }
+  50% { box-shadow: 0 0 28px rgba(231, 60, 126, 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .tile--ball, .tile__bars i, .tile__dots i { animation: none; transition: none; }
+  .tile__bars i:nth-child(odd) { transform: scaleY(0.5); }
+  .tile__bars i:nth-child(even) { transform: scaleY(0.85); }
+}
