@@ -19,16 +19,33 @@ function captureWithPosthog(name, properties) {
   if (globalThis.posthog) globalThis.posthog.capture(name, properties);
 }
 
+// Reading localStorage itself throws when the browser blocks site data.
+function defaultStorage() {
+  try {
+    return globalThis.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function readCount(storage, key) {
+  try {
+    return parseInt(storage?.getItem(key) || '0', 10) || 0;
+  } catch {
+    return 0;
+  }
+}
+
 export function createStats({
   nudgeEl,
   returnEl,
-  storage = globalThis.localStorage,
+  storage = defaultStorage(),
   capture = captureWithPosthog,
   fetchStats = fetchFromApi,
 }) {
   const local = {
-    nudges: parseInt(storage.getItem(NUDGES_KEY) || '0', 10),
-    returns: parseInt(storage.getItem(RETURNS_KEY) || '0', 10),
+    nudges: readCount(storage, NUDGES_KEY),
+    returns: readCount(storage, RETURNS_KEY),
   };
   const server = { nudges: 0, returns: 0 };
 
@@ -39,11 +56,16 @@ export function createStats({
   }
 
   function save() {
-    storage.setItem(NUDGES_KEY, local.nudges);
-    storage.setItem(RETURNS_KEY, local.returns);
+    try {
+      storage?.setItem(NUDGES_KEY, local.nudges);
+      storage?.setItem(RETURNS_KEY, local.returns);
+    } catch {
+      // Storage full or blocked: keep counting in memory.
+    }
   }
 
   async function load() {
+    show();
     try {
       const data = await fetchStats();
       if (data.nudges != null && data.returns != null) {

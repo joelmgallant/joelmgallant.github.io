@@ -11,20 +11,25 @@ function fakeStorage(initial = {}) {
   };
 }
 
-function harness({ stored = {}, server = { nudges: 100, returns: 10 }, fetchFails = false } = {}) {
+function harness({
+  stored = {},
+  server = { nudges: 100, returns: 10 },
+  fetchFails = false,
+  storage = fakeStorage(stored),
+  fetchStats = async () => {
+    if (fetchFails) throw new Error('offline');
+    return server;
+  },
+} = {}) {
   const nudgeEl = { textContent: '' };
   const returnEl = { textContent: '' };
   const captured = [];
-  const storage = fakeStorage(stored);
   const stats = createStats({
     nudgeEl,
     returnEl,
     storage,
     capture: (name, properties) => captured.push([name, properties]),
-    fetchStats: async () => {
-      if (fetchFails) throw new Error('offline');
-      return server;
-    },
+    fetchStats,
   });
   return { stats, nudgeEl, returnEl, captured, storage };
 }
@@ -69,4 +74,35 @@ test('recordReturn increments, persists, and captures the return event', () => {
   assert.equal(returnEl.textContent, '1');
   assert.equal(storage.values.ballReturns, '1');
   assert.deepEqual(captured, [['ball_returned_to_socket', undefined]]);
+});
+
+const blocked = () => { throw new Error('site data blocked'); };
+
+test('a storage that cannot be read still counts and captures a nudge', () => {
+  const { stats, nudgeEl, captured } = harness({ storage: { ...fakeStorage(), getItem: blocked } });
+  stats.recordNudge({ force: 4, distance: 10, wasResting: false });
+  assert.equal(nudgeEl.textContent, '1');
+  assert.deepEqual(captured.map(([name]) => name), ['ball_nudged']);
+});
+
+test('a storage that cannot be written still counts and captures', () => {
+  const { stats, nudgeEl, returnEl, captured } = harness({ storage: { ...fakeStorage(), setItem: blocked } });
+  stats.recordNudge({ force: 4, distance: 10, wasResting: false });
+  stats.recordReturn();
+  assert.equal(nudgeEl.textContent, '1');
+  assert.equal(returnEl.textContent, '1');
+  assert.deepEqual(captured.map(([name]) => name), ['ball_nudged', 'ball_returned_to_socket']);
+});
+
+test('no storage at all counts in memory', () => {
+  const { stats, nudgeEl } = harness({ storage: null });
+  stats.recordNudge({ force: 4, distance: 10, wasResting: false });
+  stats.recordNudge({ force: 4, distance: 10, wasResting: false });
+  assert.equal(nudgeEl.textContent, '2');
+});
+
+test('load shows stored counts before the API answers', () => {
+  const { stats, nudgeEl } = harness({ stored: { ballNudges: '4' }, fetchStats: () => new Promise(() => {}) });
+  stats.load();
+  assert.equal(nudgeEl.textContent, '4');
 });

@@ -6,7 +6,6 @@ import { scanObstacles } from './obstacles.mjs';
 import { createStats } from './stats.mjs';
 
 const NUDGE_GRACE_MS = 500;       // after a nudge, ignore the home zone briefly
-const LINK_SUPPRESS_MS = 400;     // a press that nudged the ball should not follow a link
 const RESIZE_DEBOUNCE_MS = 150;
 const CELEBRATION_COLOR = '#FF00FF';
 
@@ -29,6 +28,7 @@ function start() {
   let homing = false;
   let docked = false;
   let lastNudgeAt = 0;
+  let suppressNextClick = false;    // a press that nudged the ball should not follow a link
 
   function measure() {
     canvas.width = arena.offsetWidth;
@@ -93,11 +93,15 @@ function start() {
   }
 
   function onPointerDown(event) {
+    suppressNextClick = false;
+    if (event.button !== 0) return;
+
     const arenaBox = arena.getBoundingClientRect();
-    const wasResting = !running;
+    const wasResting = !running || docked;
     const result = physics.nudge(ball, event.clientX - arenaBox.left, event.clientY - arenaBox.top);
     if (!result) return;
 
+    suppressNextClick = true;
     lastNudgeAt = Date.now();
     homing = false;
     docked = false;
@@ -116,9 +120,9 @@ function start() {
   }
 
   function suppressLinkAfterNudge(event) {
-    if (Date.now() - lastNudgeAt < LINK_SUPPRESS_MS && event.target.closest('a')) {
-      event.preventDefault();
-    }
+    if (!suppressNextClick) return;
+    suppressNextClick = false;
+    if (event.target.closest('a')) event.preventDefault();
   }
 
   function onResize() {

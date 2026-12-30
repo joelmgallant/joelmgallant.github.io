@@ -1,6 +1,7 @@
 /* The arena is the ball's box: full width, at least a screen tall. */
 .arena {
   position: relative;
+  display: flow-root;
   min-height: calc(100vh - 180px);
   padding-bottom: 3rem;
   touch-action: manipulation;
@@ -37,6 +38,7 @@
   transition: transform 0.2s ease;
 }
 a.tile:hover { transform: translateY(-2px); }
+a.tile:focus-visible { border-radius: 12px; }
 .tile b {
   display: block;
   font-size: 1.3rem;
