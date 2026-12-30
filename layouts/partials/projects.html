@@ -1,0 +1,39 @@
+{{- /* Project cards for /play/, from data/projects.toml. Breaking a card rule fails the build. */ -}}
+{{- $repoPrefix := "https://github.com/joelmgallant/" -}}
+{{- $standins := slice "plasma" "screen" "bars" "mute" "ripple" -}}
+{{- $tones := slice "teal" "violet" "pink" -}}
+          <section class="projects" aria-labelledby="projects-label">
+            <h2 class="label" id="projects-label"><span aria-hidden="true">// </span>projects</h2>
+            <div class="projects__grid">
+{{- range hugo.Data.projects.project }}
+  {{- if not (and .name .line .tags) }}{{ errorf "projects.toml: a card is missing name, line or tags: %v" . }}{{ end }}
+  {{- if not (in $tones .tone) }}{{ errorf "projects.toml: %q has tone %q; use teal, violet or pink" .name .tone }}{{ end }}
+  {{- if and .url (not (hasPrefix .url $repoPrefix)) }}{{ errorf "projects.toml: %q links outside %s" .name $repoPrefix }}{{ end }}
+  {{- if and .image (not .alt) }}{{ errorf "projects.toml: %q has an image and no alt text" .name }}{{ end }}
+  {{- if not (or .image (in $standins .standin)) }}{{ errorf "projects.toml: %q needs an image or a known standin" .name }}{{ end }}
+  {{- if .url }}
+              <a class="card card--{{ .tone }}" href="{{ .url }}" target="_blank" rel="noopener" data-ball-solid>
+  {{- else }}
+              <div class="card card--{{ .tone }}" data-ball-solid>
+  {{- end }}
+  {{- if .image }}
+    {{- $source := resources.Get (printf "images/projects/%s" .image) }}
+    {{- if not $source }}{{ errorf "projects.toml: %q image %q is not in assets/images/projects/" .name .image }}{{ end }}
+    {{- $picture := cond (eq .fit "contain") ($source.Fit "720x405 webp q82") ($source.Fill "720x405 webp q82") }}
+                <span class="card__media{{ if eq .fit "contain" }} card__media--contain{{ end }}"><img src="{{ $picture.RelPermalink }}" width="{{ $picture.Width }}" height="{{ $picture.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async"></span>
+  {{- else }}
+                <span class="card__media standin standin--{{ .standin }}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  {{- end }}
+                <span class="card__body">
+                  <b>{{ .name }}{{ if .url }}<span class="card__arrow" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens GitHub in a new tab)</span>{{ end }}</b>
+                  <span class="card__line">{{ .line }}</span>
+                  <span class="card__tags">{{ .tags }}</span>
+                </span>
+  {{- if .url }}
+              </a>
+  {{- else }}
+              </div>
+  {{- end }}
+{{- end }}
+            </div>
+          </section>

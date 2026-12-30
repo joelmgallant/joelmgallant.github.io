@@ -1,0 +1,74 @@
+# Project cards on /play/, in display order.
+#
+# Every card needs: name, line, tags, tone (teal, violet or pink).
+# Give it a picture in one of two ways:
+#   image   = file under assets/images/projects/, with alt text in `alt`.
+#             Add fit = "contain" to show the whole image instead of filling the frame.
+#   standin = a drawn placeholder: plasma, screen, bars, mute or ripple.
+# url is optional and must be a repository under https://github.com/joelmgallant/.
+# The build fails if a card breaks these rules.
+
+[[project]]
+name = "Butterchurn+ for Cider"
+line = "MilkDrop visuals inside the Cider music player, with auto-cycling presets, hotkeys and a blocklist."
+tags = "Cider plugin · TypeScript"
+tone = "violet"
+url = "https://github.com/joelmgallant/cider-butterchurn-plus"
+standin = "plasma"
+
+[[project]]
+name = "Butterchurn Dome"
+line = "MilkDrop as a surround dome in a Quest 3, driven by whatever's playing on the Mac."
+tags = "Quest 3 · WebXR"
+tone = "teal"
+url = "https://github.com/joelmgallant/butterchurn-dome"
+image = "dome.png"
+alt = "A swarm of glowing green, white and teal points on black."
+
+[[project]]
+name = "Clyde"
+line = "A voxel robot avatar for VRChat. Skates, throws shakas, cries on demand."
+tags = "VRChat · Blender · Unity"
+tone = "pink"
+image = "clyde.png"
+alt = "A blocky blue robot in sunglasses riding a pink skateboard."
+fit = "contain"
+
+[[project]]
+name = "IQ"
+line = "A panel-quiz world for VRChat: buzzers, a host panel, and a klaxon for the obvious-but-wrong answer."
+tags = "VRChat · Unity"
+tone = "violet"
+image = "iq.png"
+alt = "A quiz studio screen flashing red with the wrong answer and a score of minus ten."
+
+[[project]]
+name = "MilkDrop on the TV"
+line = "MilkDrop on a rooted LG TV, reacting to whatever's on the HDMI input."
+tags = "webOS · JavaScript"
+tone = "teal"
+url = "https://github.com/joelmgallant/butterchurn-webos"
+standin = "screen"
+
+[[project]]
+name = "terminal-vibes"
+line = "A music visualizer that runs in the terminal, off macOS system audio."
+tags = "Rust · macOS"
+tone = "pink"
+url = "https://github.com/joelmgallant/terminal-vibes"
+standin = "bars"
+
+[[project]]
+name = "AirPods mute"
+line = "Squeeze an AirPods Pro stem to mute Google Meet."
+tags = "Swift · macOS"
+tone = "violet"
+url = "https://github.com/joelmgallant/airpods-meet-mute"
+standin = "mute"
+
+[[project]]
+name = "Wi-Fi heatmap"
+line = "Predicted Wi-Fi coverage for my apartment, from a LiDAR scan and real readings."
+tags = "Blender · Python"
+tone = "teal"
+standin = "ripple"

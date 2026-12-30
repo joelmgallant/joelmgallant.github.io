@@ -1,0 +1,123 @@
+/* Project cards on /play/. Markup: layouts/partials/projects.html. */
+.projects { margin-top: 2.5rem; }
+.projects__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 560px) { .projects__grid { grid-template-columns: minmax(0, 1fr); } }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+a.card:hover { transform: translateY(-2px); }
+a.card:focus-visible { border-radius: 12px; }
+.card--teal { background: linear-gradient(135deg, #062b3a, #0f6b7a); color: #d5fbff; }
+.card--violet { background: linear-gradient(135deg, #2a1340, #5b1e6e); color: #f6dcff; }
+.card--pink { background: linear-gradient(135deg, #3b0c22, #a01f55); color: #ffe0ec; }
+
+.card__media { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: rgba(0, 0, 0, 0.35); }
+.card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card__media--contain { background: rgba(255, 255, 255, 0.08); }
+.card__media--contain img { object-fit: contain; }
+
+.card__body { display: block; padding: 14px 16px 16px; }
+.card__body b { display: block; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+.card__arrow { opacity: 0.7; }
+.card__line { display: block; margin-top: 0.2rem; font-size: 0.9rem; opacity: 0.88; }
+.card__tags { display: block; margin-top: 0.6rem; font-family: var(--mono); font-size: 0.72rem; opacity: 0.7; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Stand-ins: drawn placeholders until a project has a real picture. Eight <i> each. */
+.standin i { position: absolute; display: none; }
+
+/* plasma: slow turning colour field */
+.standin--plasma::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(from 0deg, #e73c7e, #5b1e6e, #0f6b7a, #7ef0c8, #e73c7e);
+  filter: blur(26px);
+  animation: standin-spin 14s linear infinite;
+}
+
+/* screen: a television showing the same colour field */
+.standin--screen i:nth-child(1) {
+  display: block;
+  left: 22%; right: 22%; top: 16%; bottom: 26%;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  background: linear-gradient(120deg, #e73c7e, #5b1e6e, #0f6b7a, #7ef0c8, #e73c7e);
+  background-size: 300% 100%;
+  animation: standin-slide 6s linear infinite;
+}
+.standin--screen i:nth-child(2) { display: block; left: 40%; right: 40%; bottom: 17%; height: 3px; border-radius: 2px; background: currentColor; }
+
+/* bars: a spectrum across the frame */
+.standin--bars { display: flex; align-items: flex-end; justify-content: center; gap: 4%; padding: 0 12% 10%; }
+.standin--bars i {
+  position: static;
+  display: block;
+  flex: 1;
+  height: 78%;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.8;
+  transform-origin: bottom;
+  animation: standin-bar 1.3s ease-in-out infinite;
+}
+.standin--bars i:nth-child(2n) { animation-delay: -0.5s; }
+.standin--bars i:nth-child(3n) { animation-delay: -0.9s; }
+.standin--bars i:nth-child(5) { animation-delay: -0.2s; }
+
+/* mute: a dot that is struck through, then not */
+.standin--mute i:nth-child(1) { display: block; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: currentColor; }
+.standin--mute i:nth-child(2) {
+  display: block;
+  left: 50%; top: 50%;
+  width: 76px; height: 5px;
+  margin: -2.5px 0 0 -38px;
+  border-radius: 3px;
+  background: var(--accent);
+  transform: rotate(-45deg);
+  animation: standin-strike 3s steps(1) infinite;
+}
+
+/* ripple: rings leaving a point */
+.standin--ripple i:nth-child(-n + 3) {
+  display: block;
+  left: 50%; top: 50%;
+  width: 40px; height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  animation: standin-ring 3s ease-out infinite;
+}
+.standin--ripple i:nth-child(2) { animation-delay: 1s; }
+.standin--ripple i:nth-child(3) { animation-delay: 2s; }
+.standin--ripple i:nth-child(4) { display: block; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: currentColor; }
+
+@keyframes standin-spin { to { transform: rotate(360deg); } }
+@keyframes standin-slide { to { background-position: 300% 0; } }
+@keyframes standin-bar { 0%, 100% { transform: scaleY(0.2); } 50% { transform: scaleY(1); } }
+@keyframes standin-strike { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes standin-ring { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(5); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .standin::before, .standin i { animation: none; transition: none; }
+  .standin--bars i:nth-child(odd) { transform: scaleY(0.45); }
+  .standin--bars i:nth-child(even) { transform: scaleY(0.85); }
+  .standin--ripple i:nth-child(-n + 3) { opacity: 0.6; }
+  .standin--ripple i:nth-child(2) { transform: scale(2.2); }
+  .standin--ripple i:nth-child(3) { transform: scale(3.6); }
+}

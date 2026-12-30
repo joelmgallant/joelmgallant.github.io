@@ -1,6 +1,8 @@
 {{ define "head" }}
 {{ $playCss := resources.Get "css/play.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $playCss.RelPermalink }}">
+{{ $projectsCss := resources.Get "css/projects.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $projectsCss.RelPermalink }}">
 {{ end }}
 
 {{ define "main" }}
@@ -30,6 +32,8 @@
             <b>The ball</b>
             <span>nudged <span id="ball-nudge-count">0</span> times &middot; made it home <span id="ball-return-count">0</span> times</span>
           </div>
+
+{{ partial "projects.html" . }}
         </div>
       </div>
 {{ end }}
