@@ -14,7 +14,7 @@ disableKinds = ['taxonomy', 'term']
   linkedin = "joelmgallant"
 
 [params.meta]
-  description = "Joel Gallant builds software and leads the teams that ship it. CTO at Swarmio, and a hands-on consultant across AI platforms, business software and connected devices."
-  keywords = "Joel Gallant, CTO, software engineering, technical leadership, platform architecture, consulting, AI platforms, distributed systems"
+  description = "Joel Gallant builds software and leads the teams that ship it. CTO at Swarmio, and a hands-on consultant on new products, rescue projects and legacy modernization."
+  keywords = "Joel Gallant, CTO, software engineering, technical leadership, platform architecture, consulting, project rescue, legacy modernization, AI platforms, distributed systems"
   images = ["/images/IMG_4853.jpg"]
   author = "Joel Gallant"

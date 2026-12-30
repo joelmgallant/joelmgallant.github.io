@@ -3,7 +3,7 @@ headline_accent = "teams that ship it."
 
 now = "CTO at Swarmio, where we build sovereign AI delivery platforms for telecom operators: multi-tenant gateways, in-country inference and per-tenant metering."
 
-also = "I also take on consulting work: designing, building and shipping products for a small number of clients, hands on, from first sketch to production."
+also = "I also take on consulting work for a small number of clients, hands on. Some of it is new products, from first sketch to production. Some of it is rescue work: picking up projects that have stalled, and modernizing legacy codebases without stopping the business that runs on them."
 
 before = [
   "Phoneme-based voice recognition built on neural networks",
